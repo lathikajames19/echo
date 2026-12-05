@@ -1,0 +1,37 @@
+[
+  {
+    "id": "dept-plat",
+    "org_id": "org-nexora",
+    "name": "Platform Engineering",
+    "lead_id": "emp-01",
+    "focus": "Core data pipelines, multi-tenant storage, and developer tooling"
+  },
+  {
+    "id": "dept-infra",
+    "org_id": "org-nexora",
+    "name": "Backend Infrastructure",
+    "lead_id": "emp-02",
+    "focus": "High-availability databases, API gateways, and observability"
+  },
+  {
+    "id": "dept-sec",
+    "org_id": "org-nexora",
+    "name": "Security & Identity",
+    "lead_id": "emp-04",
+    "focus": "OAuth2/OIDC, token lifecycle, zero-trust auth, and compliance"
+  },
+  {
+    "id": "dept-pay",
+    "org_id": "org-nexora",
+    "name": "Payments & FinOps",
+    "lead_id": "emp-06",
+    "focus": "Billing reconciliation, settlement webhooks, and ledger integrity"
+  },
+  {
+    "id": "dept-ai",
+    "org_id": "org-nexora",
+    "name": "Search & AI Systems",
+    "lead_id": "emp-08",
+    "focus": "Semantic retrieval, vector indexing, and telemetry insights"
+  }
+]

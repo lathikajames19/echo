@@ -1,0 +1,326 @@
+[
+  {
+    "id": "DEC-001",
+    "org_id": "org-nexora",
+    "record_id": "REC-066",
+    "title": "ADR-001: Migrate Project Alpha Dynamic Records from MySQL to MongoDB",
+    "project_id": "proj-alpha",
+    "project": "Project Alpha",
+    "decided_at": "2025-02-26T17:00:00Z",
+    "participants": [
+      "Elena Vance",
+      "Marcus Chen",
+      "Priya Nair",
+      "Sofia Alvarez"
+    ],
+    "trigger_problem": "MySQL 8.0 InnoDB lock contention on dynamic EAV tables caused 94% CPU and 4,200ms p99 query latency during Q1 enterprise onboarding.",
+    "alternatives_discussed": [
+      "MySQL read replicas + composite indexes",
+      "Vitess horizontal MySQL sharding with gh-ost",
+      "MongoDB Atlas document store with compound shard keys"
+    ],
+    "selected_option": "Migrate semi-structured organizational memory payloads to MongoDB Atlas while keeping billing IDs in PostgreSQL.",
+    "rationale": "Eliminated cross-shard EAV joins and online DDL locks while delivering 19ms p95 writes in shadow benchmarks.",
+    "expected_outcomes": "Sub-200ms p99 query latency and zero schema-alter stalls.",
+    "implementation_result": "p99 latency dropped 96% (4,200ms to 145ms), database IOPS spend reduced 34%, zero schema outages over 12 months.",
+    "status": "validated",
+    "source_chain_ids": [
+      "REC-001",
+      "REC-016",
+      "REC-031",
+      "REC-046",
+      "REC-056",
+      "REC-066",
+      "REC-017",
+      "REC-076"
+    ]
+  },
+  {
+    "id": "DEC-002",
+    "org_id": "org-nexora",
+    "record_id": "REC-067",
+    "title": "ADR-002: Enforce Bounded Worker Connection Pools (maxPoolSize=15)",
+    "project_id": "proj-alpha",
+    "project": "Project Alpha",
+    "decided_at": "2025-04-09T16:00:00Z",
+    "participants": [
+      "Marcus Chen",
+      "Priya Nair",
+      "Sofia Alvarez"
+    ],
+    "trigger_problem": "42 Node.js pods opened 3,900 concurrent MongoDB sockets, saturating mongos during morning batch imports.",
+    "alternatives_discussed": [
+      "Scale mongos router fleet 4x",
+      "Cap per-pod pool sizes to 15 with jittered backoff"
+    ],
+    "selected_option": "Enforce maxPoolSize=15, minPoolSize=3, maxIdleTimeMS=30000 with exponential retry jitter.",
+    "rationale": "Prevented unbounded socket proliferation across autoscaling pods at zero extra infra cost.",
+    "expected_outcomes": "Cluster connections under 800 at peak load.",
+    "implementation_result": "Active connections stabilized at 610 with zero socket timeout errors.",
+    "status": "validated",
+    "source_chain_ids": [
+      "REC-003",
+      "REC-018",
+      "REC-056",
+      "REC-067",
+      "REC-076"
+    ]
+  },
+  {
+    "id": "DEC-003",
+    "org_id": "org-nexora",
+    "record_id": "REC-068",
+    "title": "ADR-003: Sticky-Primary Read Routing After Partner Mutations",
+    "project_id": "proj-beta",
+    "project": "Project Beta",
+    "decided_at": "2025-07-03T15:00:00Z",
+    "participants": [
+      "Noah Takahashi",
+      "Priya Nair"
+    ],
+    "trigger_problem": "Partners creating webhooks experienced stale read responses due to PostgreSQL replica lag.",
+    "alternatives_discussed": [
+      "Route all reads to primary",
+      "Redis 5-second sticky-primary session hint after mutations"
+    ],
+    "selected_option": "5-second Redis sticky-primary hint per tenant following write operations.",
+    "rationale": "Guaranteed read-your-own-writes without sacrificing replica read offloading.",
+    "expected_outcomes": "Zero stale UI reads while keeping >80% reads on replicas.",
+    "implementation_result": "Stale read tickets dropped to zero; 82% read traffic remains offloaded to replicas.",
+    "status": "validated",
+    "source_chain_ids": [
+      "REC-049",
+      "REC-068",
+      "REC-077"
+    ]
+  },
+  {
+    "id": "DEC-004",
+    "org_id": "org-nexora",
+    "record_id": "REC-069",
+    "title": "ADR-004: Standardize PgBouncer Transaction Pooling Across Postgres Services",
+    "project_id": "proj-beta",
+    "project": "Project Beta",
+    "decided_at": "2025-06-20T14:00:00Z",
+    "participants": [
+      "Priya Nair",
+      "Marcus Chen",
+      "Noah Takahashi"
+    ],
+    "trigger_problem": "INC-2025-0618: 60 Kubernetes pods exhausted PostgreSQL max_connections=500, causing 14 minutes of 503 errors and 47s WAL lag.",
+    "alternatives_discussed": [
+      "Vertically resize RDS for higher max_connections",
+      "PgBouncer session pooling",
+      "PgBouncer transaction pooling sidecars"
+    ],
+    "selected_option": "Deploy PgBouncer sidecars in transaction-pooling mode (default_pool_size=25), directly applying Project Alpha pooling principles.",
+    "rationale": "Transaction pooling delivered 11x connection multiplexing without Postgres backend memory overhead.",
+    "expected_outcomes": "Keep active Postgres backend connections under 100 at 12k req/s.",
+    "implementation_result": "Active Postgres connections dropped 91% (498 to 44) and replica lag fell below 15ms.",
+    "status": "validated",
+    "source_chain_ids": [
+      "REC-020",
+      "REC-006",
+      "REC-048",
+      "REC-059",
+      "REC-069",
+      "REC-021",
+      "REC-077"
+    ]
+  },
+  {
+    "id": "DEC-005",
+    "org_id": "org-nexora",
+    "record_id": "REC-070",
+    "title": "ADR-005: Adopt Short-Lived RS256 JWTs With Redis Revocation Denylist",
+    "project_id": "proj-gamma",
+    "project": "Project Gamma",
+    "decided_at": "2025-08-05T16:00:00Z",
+    "participants": [
+      "David Kowalski",
+      "Claire Dupont"
+    ],
+    "trigger_problem": "Centralized token introspection added 28ms to every API gateway request.",
+    "alternatives_discussed": [
+      "Opaque tokens with gateway DB lookup",
+      "10-minute RS256 JWTs + Redis revocation denylist"
+    ],
+    "selected_option": "10-minute stateless RS256 JWTs verified via cached JWKS + Redis denylist for emergency revocations.",
+    "rationale": "Combined sub-millisecond edge verification with rapid incident revocation.",
+    "expected_outcomes": "Gateway auth overhead under 2ms.",
+    "implementation_result": "Auth overhead reduced to 0.8ms and passed SOC2 Type II audit.",
+    "status": "validated",
+    "source_chain_ids": [
+      "REC-037",
+      "REC-051",
+      "REC-070",
+      "REC-078"
+    ]
+  },
+  {
+    "id": "DEC-006",
+    "org_id": "org-nexora",
+    "record_id": "REC-071",
+    "title": "ADR-006: 15-Second Redis-Locked Grace Window for OAuth2 Refresh Rotation",
+    "project_id": "proj-gamma",
+    "project": "Project Gamma",
+    "decided_at": "2025-08-26T15:00:00Z",
+    "participants": [
+      "David Kowalski",
+      "Claire Dupont"
+    ],
+    "trigger_problem": "11% of mobile users were unexpectedly signed out due to concurrent foreground `/auth/refresh` calls tripping strict single-use reuse detection.",
+    "alternatives_discussed": [
+      "Disable refresh token rotation",
+      "Client-side request queue only",
+      "Server-side 15s Redis Lua grace-window lock"
+    ],
+    "selected_option": "Server-side 15-second Redis Lua grace window returning the rotated pair to concurrent legitimate calls.",
+    "rationale": "Eliminated race-condition logouts across iOS/Android widgets while preserving replay detection after 15s.",
+    "expected_outcomes": "Unexpected mobile sign-outs below 0.1%.",
+    "implementation_result": "Mobile sign-outs dropped from 11% to 0.02% within 24 hours of deployment.",
+    "status": "validated",
+    "source_chain_ids": [
+      "REC-024",
+      "REC-009",
+      "REC-050",
+      "REC-038",
+      "REC-061",
+      "REC-071",
+      "REC-078"
+    ]
+  },
+  {
+    "id": "DEC-007",
+    "org_id": "org-nexora",
+    "record_id": "REC-072",
+    "title": "ADR-007: Shard Internal Escrow Accounts & Use Advisory Row Locks",
+    "project_id": "proj-delta",
+    "project": "Project Delta",
+    "decided_at": "2025-11-04T16:30:00Z",
+    "participants": [
+      "Liam OConnor",
+      "Marcus Chen",
+      "Hannah Brooks"
+    ],
+    "trigger_problem": "SERIALIZABLE isolation caused 6.4% retry failures on hot `platform_escrow` row during Friday payout batches.",
+    "alternatives_discussed": [
+      "Increase client retry counts",
+      "Batch payouts sequentially",
+      "16-way escrow bucket sharding + pg_advisory_xact_lock"
+    ],
+    "selected_option": "16-way escrow bucket sharding paired with PostgreSQL advisory transaction locks.",
+    "rationale": "Preserved strict double-entry invariants while eliminating single-row contention.",
+    "expected_outcomes": "Serialization failures under 0.5% and 5x payout throughput.",
+    "implementation_result": "Failure rate fell to 0.08% and payout batch throughput improved 9x.",
+    "status": "validated",
+    "source_chain_ids": [
+      "REC-011",
+      "REC-026",
+      "REC-052",
+      "REC-062",
+      "REC-072",
+      "REC-079"
+    ]
+  },
+  {
+    "id": "DEC-008",
+    "org_id": "org-nexora",
+    "record_id": "REC-073",
+    "title": "ADR-008: Idempotent Webhook Inbox + Async BullMQ Outbox Processing",
+    "project_id": "proj-delta",
+    "project": "Project Delta",
+    "decided_at": "2025-11-24T17:00:00Z",
+    "participants": [
+      "Liam OConnor",
+      "Hannah Brooks",
+      "Elena Vance"
+    ],
+    "trigger_problem": "Downstream tax API timeouts triggered Stripe webhook retry storms and 43 duplicate invoice settlements.",
+    "alternatives_discussed": [
+      "Increase HTTP timeout to 30s",
+      "In-memory Redis dedup only",
+      "Durable PostgreSQL webhook_inbox unique constraint + BullMQ async workers"
+    ],
+    "selected_option": "Durable PostgreSQL `webhook_inbox` unique constraint (`ON CONFLICT DO NOTHING`) + immediate HTTP 202 + async BullMQ processing.",
+    "rationale": "In-memory dedup loses state on restarts; database-backed inbox guarantees exactly-once settlement semantics.",
+    "expected_outcomes": "Zero duplicate ledger postings under retry storms.",
+    "implementation_result": "Processed 2.4M webhook settlements with zero duplicate customer charges.",
+    "status": "validated",
+    "source_chain_ids": [
+      "REC-027",
+      "REC-012",
+      "REC-053",
+      "REC-041",
+      "REC-063",
+      "REC-073",
+      "REC-028",
+      "REC-079"
+    ]
+  },
+  {
+    "id": "DEC-009",
+    "org_id": "org-nexora",
+    "record_id": "REC-074",
+    "title": "ADR-009: Adopt Hybrid Dense + BM25 RRF + 1-Hop Graph RAG Retrieval",
+    "project_id": "proj-phoenix",
+    "project": "Project Phoenix",
+    "decided_at": "2026-03-09T17:00:00Z",
+    "participants": [
+      "Arjun Mehta",
+      "Victor Morales"
+    ],
+    "trigger_problem": "Pure vector search scored only 71% Recall@5 on exact ADR IDs, incident codes, and SQL error identifiers.",
+    "alternatives_discussed": [
+      "Pure dense embeddings with larger model",
+      "Pure keyword FTS",
+      "Hybrid dense + BM25 RRF + 1-hop graph expansion"
+    ],
+    "selected_option": "Hybrid dense cosine + BM25 via Reciprocal Rank Fusion (k=60) plus 1-hop knowledge graph context expansion.",
+    "rationale": "Combined conceptual semantic matching with exact technical token precision and causal history.",
+    "expected_outcomes": "Recall@5 above 90%.",
+    "implementation_result": "Achieved 94% Recall@5 on internal 120-question benchmark.",
+    "status": "validated",
+    "source_chain_ids": [
+      "REC-014",
+      "REC-029",
+      "REC-043",
+      "REC-054",
+      "REC-064",
+      "REC-074",
+      "REC-080"
+    ]
+  },
+  {
+    "id": "REC-075-DEC",
+    "org_id": "org-nexora",
+    "record_id": "REC-075",
+    "title": "ADR-010: Mandatory Evidence Abstention Gate & Source Citation Schema",
+    "project_id": "proj-phoenix",
+    "project": "Project Phoenix",
+    "decided_at": "2026-05-16T16:00:00Z",
+    "participants": [
+      "Arjun Mehta",
+      "David Kowalski",
+      "Elena Vance"
+    ],
+    "trigger_problem": "14% speculation rate when RAG queries lacked sufficient supporting organizational records.",
+    "alternatives_discussed": [
+      "Prompt-only instruction",
+      "Strict similarity gate + structured citation schema enforcement"
+    ],
+    "selected_option": "Enforce minimum hybrid relevance threshold + structured JSON citation validation requiring explicit abstention when evidence is missing.",
+    "rationale": "Enterprise organizational memory requires zero fabricated company history.",
+    "expected_outcomes": "0% ungrounded claims on out-of-scope queries.",
+    "implementation_result": "Hallucination rate reduced from 14% to 0% in pre-GA audit.",
+    "status": "validated",
+    "source_chain_ids": [
+      "REC-015",
+      "REC-030",
+      "REC-045",
+      "REC-065",
+      "REC-075",
+      "REC-080"
+    ]
+  }
+]

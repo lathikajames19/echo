@@ -1,0 +1,200 @@
+id,org_id,source_id,target_id,relation_type,weight,description
+REL-001,org-nexora,REC-001,REC-016,escalated_via,0.92,Architecture review followed by urgent customer timeout email escalation
+REL-002,org-nexora,REC-016,REC-031,documented_in,0.92,Timeout telemetry triggered RFC-014 storage engine benchmark
+REL-003,org-nexora,REC-031,REC-046,discussed_in,0.92,Benchmark evaluated in Vitess vs MongoDB engineering thread
+REL-004,org-nexora,REC-046,REC-066,decided_in,0.92,Technical consensus formalized in ADR-001 MongoDB migration decision
+REL-005,org-nexora,REC-066,REC-002,followed_up_by,0.92,Migration decision executed via dual-write cutover planning
+REL-006,org-nexora,REC-002,REC-017,followed_up_by,0.92,Shadow-write validation approved in cutover authorization email
+REL-007,org-nexora,REC-003,REC-018,resolved_by,0.92,Post-cutover socket saturation resolved by maxPoolSize=15 hotfix
+REL-008,org-nexora,REC-018,REC-067,decided_in,0.92,Worker pool cap formalized as ADR-002 standard
+REL-009,org-nexora,REC-056,REC-076,documented_in,0.92,Problem-solution history consolidated into Project Alpha final report
+REL-010,org-nexora,REC-066,REC-076,documented_in,0.92,ADR-001 outcomes validated in Project Alpha final report
+REL-011,org-nexora,REC-017,REC-076,documented_in,0.92,Cutover implementation metrics recorded in final resolution report
+REL-012,org-nexora,REC-056,REC-059,similar_to,0.92,Project Beta connection exhaustion mirrored Project Alpha pool saturation
+REL-013,org-nexora,REC-056,REC-006,triggered_by,0.92,Project Beta incident review referenced Project Alpha REC-056 pooling fix
+REL-014,org-nexora,REC-006,REC-048,discussed_in,0.92,Outage analyzed in PgBouncer session vs transaction pooling thread
+REL-015,org-nexora,REC-048,REC-069,decided_in,0.92,Pooling debate led to ADR-004 PgBouncer standardization
+REL-016,org-nexora,REC-069,REC-021,resolved_by,0.92,ADR-004 rolled out and verified in INC-2025-0618 resolution email
+REL-017,org-nexora,REC-021,REC-077,documented_in,0.92,PgBouncer production results documented in Project Beta H2 report
+REL-018,org-nexora,REC-007,REC-060,resolved_by,0.92,Cache stampede design resolved Redis thundering-herd CPU spikes
+REL-019,org-nexora,REC-060,REC-077,documented_in,0.92,Single-flight caching benchmarks captured in Project Beta H2 report
+REL-020,org-nexora,REC-024,REC-009,escalated_via,0.92,Mobile sign-out tickets triggered Project Gamma security postmortem
+REL-021,org-nexora,REC-009,REC-050,discussed_in,0.92,Concurrent refresh token race analyzed in technical thread
+REL-022,org-nexora,REC-050,REC-038,documented_in,0.92,Grace-window lock algorithm specified in Redis protocol doc
+REL-023,org-nexora,REC-050,REC-071,decided_in,0.92,15-second Redis Lua grace window approved in ADR-006
+REL-024,org-nexora,REC-071,REC-061,resolved_by,0.92,ADR-006 eliminated unexpected mobile sign-outs
+REL-025,org-nexora,REC-025,REC-039,documented_in,0.92,Departing engineer Claire Dupont preserved auth knowledge in continuity manual
+REL-026,org-nexora,REC-061,REC-078,documented_in,0.92,Auth resolution verified in Project Gamma SOC2 & handoff report
+REL-027,org-nexora,REC-011,REC-026,followed_up_by,0.92,Ledger workshop followed by isolation lock benchmarks
+REL-028,org-nexora,REC-026,REC-052,discussed_in,0.92,Escrow contention debated and resolved via 16-way sharding
+REL-029,org-nexora,REC-052,REC-072,decided_in,0.92,Escrow sharding formalized in ADR-007
+REL-030,org-nexora,REC-027,REC-012,escalated_via,0.92,Duplicate settlement alert triggered emergency incident review
+REL-031,org-nexora,REC-012,REC-053,discussed_in,0.92,Sync vs async webhook pipeline debated post-incident
+REL-032,org-nexora,REC-053,REC-041,documented_in,0.92,Idempotent outbox design captured in webhook ingestion guide
+REL-033,org-nexora,REC-053,REC-073,decided_in,0.92,Async BullMQ + webhook_inbox constraint approved in ADR-008
+REL-034,org-nexora,REC-073,REC-063,resolved_by,0.92,ADR-008 eliminated duplicate invoices under retry storms
+REL-035,org-nexora,REC-063,REC-028,followed_up_by,0.92,Chaos test sign-off confirmed zero duplicate settlements
+REL-036,org-nexora,REC-028,REC-079,documented_in,0.92,Payment reliability verified in Project Delta annual report
+REL-037,org-nexora,REC-014,REC-029,followed_up_by,0.92,Phoenix kickoff followed by Recall@5 evaluation email
+REL-038,org-nexora,REC-029,REC-054,discussed_in,0.92,BM25 + RRF + graph expansion weights tuned in engineering thread
+REL-039,org-nexora,REC-054,REC-074,decided_in,0.92,Hybrid RRF + 1-hop graph RAG standardized in ADR-009
+REL-040,org-nexora,REC-074,REC-064,resolved_by,0.92,ADR-009 solved cold-start misses on exact technical IDs
+REL-041,org-nexora,REC-015,REC-075,decided_in,0.92,Latency & grounding review formalized abstention gate in ADR-010
+REL-042,org-nexora,REC-075,REC-065,resolved_by,0.92,ADR-010 eliminated ungrounded answers and cut latency to 162ms
+REL-043,org-nexora,REC-065,REC-030,followed_up_by,0.92,Production GA readiness metrics shared across engineering
+REL-044,org-nexora,REC-030,REC-080,documented_in,0.92,Phoenix GA impact metrics published in organizational memory report
+REL-045,org-nexora,REC-001,REC-031,followed_up_by,0.78,Linked organizational context between REC-001 and REC-031
+REL-046,org-nexora,REC-001,REC-046,followed_up_by,0.78,Linked organizational context between REC-001 and REC-046
+REL-047,org-nexora,REC-001,REC-066,followed_up_by,0.78,Linked organizational context between REC-001 and REC-066
+REL-048,org-nexora,REC-002,REC-032,followed_up_by,0.78,Linked organizational context between REC-002 and REC-032
+REL-049,org-nexora,REC-002,REC-076,followed_up_by,0.78,Linked organizational context between REC-002 and REC-076
+REL-050,org-nexora,REC-003,REC-056,followed_up_by,0.78,Linked organizational context between REC-003 and REC-056
+REL-051,org-nexora,REC-003,REC-067,followed_up_by,0.78,Linked organizational context between REC-003 and REC-067
+REL-052,org-nexora,REC-003,REC-076,followed_up_by,0.78,Linked organizational context between REC-003 and REC-076
+REL-053,org-nexora,REC-004,REC-001,followed_up_by,0.78,Linked organizational context between REC-004 and REC-001
+REL-054,org-nexora,REC-004,REC-003,followed_up_by,0.78,Linked organizational context between REC-004 and REC-003
+REL-055,org-nexora,REC-004,REC-076,followed_up_by,0.78,Linked organizational context between REC-004 and REC-076
+REL-056,org-nexora,REC-004,REC-006,followed_up_by,0.78,Linked organizational context between REC-004 and REC-006
+REL-057,org-nexora,REC-005,REC-020,followed_up_by,0.78,Linked organizational context between REC-005 and REC-020
+REL-058,org-nexora,REC-005,REC-034,followed_up_by,0.78,Linked organizational context between REC-005 and REC-034
+REL-059,org-nexora,REC-005,REC-006,followed_up_by,0.78,Linked organizational context between REC-005 and REC-006
+REL-060,org-nexora,REC-006,REC-021,followed_up_by,0.78,Linked organizational context between REC-006 and REC-021
+REL-061,org-nexora,REC-006,REC-059,followed_up_by,0.78,Linked organizational context between REC-006 and REC-059
+REL-062,org-nexora,REC-006,REC-069,followed_up_by,0.78,Linked organizational context between REC-006 and REC-069
+REL-063,org-nexora,REC-007,REC-022,followed_up_by,0.78,Linked organizational context between REC-007 and REC-022
+REL-064,org-nexora,REC-007,REC-036,followed_up_by,0.78,Linked organizational context between REC-007 and REC-036
+REL-065,org-nexora,REC-008,REC-066,followed_up_by,0.78,Linked organizational context between REC-008 and REC-066
+REL-066,org-nexora,REC-008,REC-069,followed_up_by,0.78,Linked organizational context between REC-008 and REC-069
+REL-067,org-nexora,REC-008,REC-077,followed_up_by,0.78,Linked organizational context between REC-008 and REC-077
+REL-068,org-nexora,REC-009,REC-061,followed_up_by,0.78,Linked organizational context between REC-009 and REC-061
+REL-069,org-nexora,REC-009,REC-071,followed_up_by,0.78,Linked organizational context between REC-009 and REC-071
+REL-070,org-nexora,REC-009,REC-078,followed_up_by,0.78,Linked organizational context between REC-009 and REC-078
+REL-071,org-nexora,REC-010,REC-025,followed_up_by,0.78,Linked organizational context between REC-010 and REC-025
+REL-072,org-nexora,REC-010,REC-039,followed_up_by,0.78,Linked organizational context between REC-010 and REC-039
+REL-073,org-nexora,REC-010,REC-071,followed_up_by,0.78,Linked organizational context between REC-010 and REC-071
+REL-074,org-nexora,REC-010,REC-078,followed_up_by,0.78,Linked organizational context between REC-010 and REC-078
+REL-075,org-nexora,REC-011,REC-040,followed_up_by,0.78,Linked organizational context between REC-011 and REC-040
+REL-076,org-nexora,REC-011,REC-072,followed_up_by,0.78,Linked organizational context between REC-011 and REC-072
+REL-077,org-nexora,REC-012,REC-063,followed_up_by,0.78,Linked organizational context between REC-012 and REC-063
+REL-078,org-nexora,REC-012,REC-073,followed_up_by,0.78,Linked organizational context between REC-012 and REC-073
+REL-079,org-nexora,REC-012,REC-079,followed_up_by,0.78,Linked organizational context between REC-012 and REC-079
+REL-080,org-nexora,REC-013,REC-028,followed_up_by,0.78,Linked organizational context between REC-013 and REC-028
+REL-081,org-nexora,REC-013,REC-073,followed_up_by,0.78,Linked organizational context between REC-013 and REC-073
+REL-082,org-nexora,REC-013,REC-079,followed_up_by,0.78,Linked organizational context between REC-013 and REC-079
+REL-083,org-nexora,REC-014,REC-043,followed_up_by,0.78,Linked organizational context between REC-014 and REC-043
+REL-084,org-nexora,REC-014,REC-054,followed_up_by,0.78,Linked organizational context between REC-014 and REC-054
+REL-085,org-nexora,REC-014,REC-074,followed_up_by,0.78,Linked organizational context between REC-014 and REC-074
+REL-086,org-nexora,REC-015,REC-030,followed_up_by,0.78,Linked organizational context between REC-015 and REC-030
+REL-087,org-nexora,REC-015,REC-055,followed_up_by,0.78,Linked organizational context between REC-015 and REC-055
+REL-088,org-nexora,REC-015,REC-065,followed_up_by,0.78,Linked organizational context between REC-015 and REC-065
+REL-089,org-nexora,REC-015,REC-080,followed_up_by,0.78,Linked organizational context between REC-015 and REC-080
+REL-090,org-nexora,REC-016,REC-046,followed_up_by,0.78,Linked organizational context between REC-016 and REC-046
+REL-091,org-nexora,REC-016,REC-056,followed_up_by,0.78,Linked organizational context between REC-016 and REC-056
+REL-092,org-nexora,REC-017,REC-066,followed_up_by,0.78,Linked organizational context between REC-017 and REC-066
+REL-093,org-nexora,REC-018,REC-056,followed_up_by,0.78,Linked organizational context between REC-018 and REC-056
+REL-094,org-nexora,REC-018,REC-076,followed_up_by,0.78,Linked organizational context between REC-018 and REC-076
+REL-095,org-nexora,REC-019,REC-033,followed_up_by,0.78,Linked organizational context between REC-019 and REC-033
+REL-096,org-nexora,REC-019,REC-066,followed_up_by,0.78,Linked organizational context between REC-019 and REC-066
+REL-097,org-nexora,REC-019,REC-076,followed_up_by,0.78,Linked organizational context between REC-019 and REC-076
+REL-098,org-nexora,REC-020,REC-006,followed_up_by,0.78,Linked organizational context between REC-020 and REC-006
+REL-099,org-nexora,REC-020,REC-059,followed_up_by,0.78,Linked organizational context between REC-020 and REC-059
+REL-100,org-nexora,REC-021,REC-056,followed_up_by,0.78,Linked organizational context between REC-021 and REC-056
+REL-101,org-nexora,REC-021,REC-059,followed_up_by,0.78,Linked organizational context between REC-021 and REC-059
+REL-102,org-nexora,REC-022,REC-060,followed_up_by,0.78,Linked organizational context between REC-022 and REC-060
+REL-103,org-nexora,REC-023,REC-056,followed_up_by,0.78,Linked organizational context between REC-023 and REC-056
+REL-104,org-nexora,REC-023,REC-059,followed_up_by,0.78,Linked organizational context between REC-023 and REC-059
+REL-105,org-nexora,REC-023,REC-077,followed_up_by,0.78,Linked organizational context between REC-023 and REC-077
+REL-106,org-nexora,REC-024,REC-050,followed_up_by,0.78,Linked organizational context between REC-024 and REC-050
+REL-107,org-nexora,REC-024,REC-061,followed_up_by,0.78,Linked organizational context between REC-024 and REC-061
+REL-108,org-nexora,REC-025,REC-061,followed_up_by,0.78,Linked organizational context between REC-025 and REC-061
+REL-109,org-nexora,REC-025,REC-071,followed_up_by,0.78,Linked organizational context between REC-025 and REC-071
+REL-110,org-nexora,REC-025,REC-078,followed_up_by,0.78,Linked organizational context between REC-025 and REC-078
+REL-111,org-nexora,REC-026,REC-072,followed_up_by,0.78,Linked organizational context between REC-026 and REC-072
+REL-112,org-nexora,REC-027,REC-053,followed_up_by,0.78,Linked organizational context between REC-027 and REC-053
+REL-113,org-nexora,REC-027,REC-063,followed_up_by,0.78,Linked organizational context between REC-027 and REC-063
+REL-114,org-nexora,REC-027,REC-073,followed_up_by,0.78,Linked organizational context between REC-027 and REC-073
+REL-115,org-nexora,REC-028,REC-073,followed_up_by,0.78,Linked organizational context between REC-028 and REC-073
+REL-116,org-nexora,REC-029,REC-074,followed_up_by,0.78,Linked organizational context between REC-029 and REC-074
+REL-117,org-nexora,REC-030,REC-075,followed_up_by,0.78,Linked organizational context between REC-030 and REC-075
+REL-118,org-nexora,REC-031,REC-066,followed_up_by,0.78,Linked organizational context between REC-031 and REC-066
+REL-119,org-nexora,REC-032,REC-066,followed_up_by,0.78,Linked organizational context between REC-032 and REC-066
+REL-120,org-nexora,REC-032,REC-076,followed_up_by,0.78,Linked organizational context between REC-032 and REC-076
+REL-121,org-nexora,REC-033,REC-066,followed_up_by,0.78,Linked organizational context between REC-033 and REC-066
+REL-122,org-nexora,REC-033,REC-067,followed_up_by,0.78,Linked organizational context between REC-033 and REC-067
+REL-123,org-nexora,REC-033,REC-076,followed_up_by,0.78,Linked organizational context between REC-033 and REC-076
+REL-124,org-nexora,REC-034,REC-035,followed_up_by,0.78,Linked organizational context between REC-034 and REC-035
+REL-125,org-nexora,REC-035,REC-006,followed_up_by,0.78,Linked organizational context between REC-035 and REC-006
+REL-126,org-nexora,REC-035,REC-021,followed_up_by,0.78,Linked organizational context between REC-035 and REC-021
+REL-127,org-nexora,REC-035,REC-059,followed_up_by,0.78,Linked organizational context between REC-035 and REC-059
+REL-128,org-nexora,REC-035,REC-069,followed_up_by,0.78,Linked organizational context between REC-035 and REC-069
+REL-129,org-nexora,REC-036,REC-022,followed_up_by,0.78,Linked organizational context between REC-036 and REC-022
+REL-130,org-nexora,REC-036,REC-060,followed_up_by,0.78,Linked organizational context between REC-036 and REC-060
+REL-131,org-nexora,REC-037,REC-009,followed_up_by,0.78,Linked organizational context between REC-037 and REC-009
+REL-132,org-nexora,REC-037,REC-038,followed_up_by,0.78,Linked organizational context between REC-037 and REC-038
+REL-133,org-nexora,REC-037,REC-070,followed_up_by,0.78,Linked organizational context between REC-037 and REC-070
+REL-134,org-nexora,REC-038,REC-009,followed_up_by,0.78,Linked organizational context between REC-038 and REC-009
+REL-135,org-nexora,REC-038,REC-061,followed_up_by,0.78,Linked organizational context between REC-038 and REC-061
+REL-136,org-nexora,REC-038,REC-071,followed_up_by,0.78,Linked organizational context between REC-038 and REC-071
+REL-137,org-nexora,REC-039,REC-078,followed_up_by,0.78,Linked organizational context between REC-039 and REC-078
+REL-138,org-nexora,REC-040,REC-026,followed_up_by,0.78,Linked organizational context between REC-040 and REC-026
+REL-139,org-nexora,REC-040,REC-072,followed_up_by,0.78,Linked organizational context between REC-040 and REC-072
+REL-140,org-nexora,REC-041,REC-012,followed_up_by,0.78,Linked organizational context between REC-041 and REC-012
+REL-141,org-nexora,REC-041,REC-063,followed_up_by,0.78,Linked organizational context between REC-041 and REC-063
+REL-142,org-nexora,REC-041,REC-073,followed_up_by,0.78,Linked organizational context between REC-041 and REC-073
+REL-143,org-nexora,REC-042,REC-013,followed_up_by,0.78,Linked organizational context between REC-042 and REC-013
+REL-144,org-nexora,REC-042,REC-079,followed_up_by,0.78,Linked organizational context between REC-042 and REC-079
+REL-145,org-nexora,REC-043,REC-029,followed_up_by,0.78,Linked organizational context between REC-043 and REC-029
+REL-146,org-nexora,REC-043,REC-054,followed_up_by,0.78,Linked organizational context between REC-043 and REC-054
+REL-147,org-nexora,REC-043,REC-074,followed_up_by,0.78,Linked organizational context between REC-043 and REC-074
+REL-148,org-nexora,REC-044,REC-043,followed_up_by,0.78,Linked organizational context between REC-044 and REC-043
+REL-149,org-nexora,REC-044,REC-055,followed_up_by,0.78,Linked organizational context between REC-044 and REC-055
+REL-150,org-nexora,REC-045,REC-043,followed_up_by,0.78,Linked organizational context between REC-045 and REC-043
+REL-151,org-nexora,REC-045,REC-075,followed_up_by,0.78,Linked organizational context between REC-045 and REC-075
+REL-152,org-nexora,REC-045,REC-080,followed_up_by,0.78,Linked organizational context between REC-045 and REC-080
+REL-153,org-nexora,REC-047,REC-002,followed_up_by,0.78,Linked organizational context between REC-047 and REC-002
+REL-154,org-nexora,REC-047,REC-032,followed_up_by,0.78,Linked organizational context between REC-047 and REC-032
+REL-155,org-nexora,REC-048,REC-035,followed_up_by,0.78,Linked organizational context between REC-048 and REC-035
+REL-156,org-nexora,REC-048,REC-059,followed_up_by,0.78,Linked organizational context between REC-048 and REC-059
+REL-157,org-nexora,REC-049,REC-006,followed_up_by,0.78,Linked organizational context between REC-049 and REC-006
+REL-158,org-nexora,REC-049,REC-068,followed_up_by,0.78,Linked organizational context between REC-049 and REC-068
+REL-159,org-nexora,REC-050,REC-061,followed_up_by,0.78,Linked organizational context between REC-050 and REC-061
+REL-160,org-nexora,REC-051,REC-037,followed_up_by,0.78,Linked organizational context between REC-051 and REC-037
+REL-161,org-nexora,REC-051,REC-070,followed_up_by,0.78,Linked organizational context between REC-051 and REC-070
+REL-162,org-nexora,REC-052,REC-040,followed_up_by,0.78,Linked organizational context between REC-052 and REC-040
+REL-163,org-nexora,REC-052,REC-062,followed_up_by,0.78,Linked organizational context between REC-052 and REC-062
+REL-164,org-nexora,REC-053,REC-063,followed_up_by,0.78,Linked organizational context between REC-053 and REC-063
+REL-165,org-nexora,REC-055,REC-065,followed_up_by,0.78,Linked organizational context between REC-055 and REC-065
+REL-166,org-nexora,REC-055,REC-075,followed_up_by,0.78,Linked organizational context between REC-055 and REC-075
+REL-167,org-nexora,REC-056,REC-001,followed_up_by,0.78,Linked organizational context between REC-056 and REC-001
+REL-168,org-nexora,REC-056,REC-066,followed_up_by,0.78,Linked organizational context between REC-056 and REC-066
+REL-169,org-nexora,REC-056,REC-067,followed_up_by,0.78,Linked organizational context between REC-056 and REC-067
+REL-170,org-nexora,REC-057,REC-002,followed_up_by,0.78,Linked organizational context between REC-057 and REC-002
+REL-171,org-nexora,REC-057,REC-047,followed_up_by,0.78,Linked organizational context between REC-057 and REC-047
+REL-172,org-nexora,REC-057,REC-076,followed_up_by,0.78,Linked organizational context between REC-057 and REC-076
+REL-173,org-nexora,REC-058,REC-032,followed_up_by,0.78,Linked organizational context between REC-058 and REC-032
+REL-174,org-nexora,REC-058,REC-076,followed_up_by,0.78,Linked organizational context between REC-058 and REC-076
+REL-175,org-nexora,REC-059,REC-069,followed_up_by,0.78,Linked organizational context between REC-059 and REC-069
+REL-176,org-nexora,REC-059,REC-077,followed_up_by,0.78,Linked organizational context between REC-059 and REC-077
+REL-177,org-nexora,REC-062,REC-072,followed_up_by,0.78,Linked organizational context between REC-062 and REC-072
+REL-178,org-nexora,REC-062,REC-079,followed_up_by,0.78,Linked organizational context between REC-062 and REC-079
+REL-179,org-nexora,REC-063,REC-079,followed_up_by,0.78,Linked organizational context between REC-063 and REC-079
+REL-180,org-nexora,REC-064,REC-014,followed_up_by,0.78,Linked organizational context between REC-064 and REC-014
+REL-181,org-nexora,REC-064,REC-029,followed_up_by,0.78,Linked organizational context between REC-064 and REC-029
+REL-182,org-nexora,REC-064,REC-054,followed_up_by,0.78,Linked organizational context between REC-064 and REC-054
+REL-183,org-nexora,REC-065,REC-080,followed_up_by,0.78,Linked organizational context between REC-065 and REC-080
+REL-184,org-nexora,REC-066,REC-016,followed_up_by,0.78,Linked organizational context between REC-066 and REC-016
+REL-185,org-nexora,REC-067,REC-076,followed_up_by,0.78,Linked organizational context between REC-067 and REC-076
+REL-186,org-nexora,REC-068,REC-077,followed_up_by,0.78,Linked organizational context between REC-068 and REC-077
+REL-187,org-nexora,REC-069,REC-056,followed_up_by,0.78,Linked organizational context between REC-069 and REC-056
+REL-188,org-nexora,REC-069,REC-077,followed_up_by,0.78,Linked organizational context between REC-069 and REC-077
+REL-189,org-nexora,REC-070,REC-078,followed_up_by,0.78,Linked organizational context between REC-070 and REC-078
+REL-190,org-nexora,REC-071,REC-024,followed_up_by,0.78,Linked organizational context between REC-071 and REC-024
+REL-191,org-nexora,REC-071,REC-078,followed_up_by,0.78,Linked organizational context between REC-071 and REC-078
+REL-192,org-nexora,REC-072,REC-079,followed_up_by,0.78,Linked organizational context between REC-072 and REC-079
+REL-193,org-nexora,REC-073,REC-079,followed_up_by,0.78,Linked organizational context between REC-073 and REC-079
+REL-194,org-nexora,REC-074,REC-080,followed_up_by,0.78,Linked organizational context between REC-074 and REC-080
+REL-195,org-nexora,REC-075,REC-080,followed_up_by,0.78,Linked organizational context between REC-075 and REC-080
+REL-196,org-nexora,REC-076,REC-001,followed_up_by,0.78,Linked organizational context between REC-076 and REC-001
+REL-197,org-nexora,REC-077,REC-006,followed_up_by,0.78,Linked organizational context between REC-077 and REC-006
+REL-198,org-nexora,REC-080,REC-014,followed_up_by,0.78,Linked organizational context between REC-080 and REC-014
+REL-199,org-nexora,REC-080,REC-043,followed_up_by,0.78,Linked organizational context between REC-080 and REC-043

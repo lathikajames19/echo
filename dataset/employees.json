@@ -1,0 +1,186 @@
+[
+  {
+    "id": "emp-01",
+    "org_id": "org-nexora",
+    "name": "Elena Vance",
+    "email": "elena.vance@nexora.io",
+    "role": "VP of Engineering",
+    "department": "Platform Engineering",
+    "tenure_years": 5.4,
+    "status": "active",
+    "expertise": [
+      "Distributed Systems",
+      "MongoDB Migration",
+      "Architecture Governance"
+    ]
+  },
+  {
+    "id": "emp-02",
+    "org_id": "org-nexora",
+    "name": "Marcus Chen",
+    "email": "marcus.chen@nexora.io",
+    "role": "Principal Database Architect",
+    "department": "Backend Infrastructure",
+    "tenure_years": 4.8,
+    "status": "active",
+    "expertise": [
+      "MySQL Sharding",
+      "MongoDB Atlas",
+      "Connection Pooling",
+      "Query Optimization"
+    ]
+  },
+  {
+    "id": "emp-03",
+    "org_id": "org-nexora",
+    "name": "Priya Nair",
+    "email": "priya.nair@nexora.io",
+    "role": "Staff SRE",
+    "department": "Backend Infrastructure",
+    "tenure_years": 3.9,
+    "status": "active",
+    "expertise": [
+      "Kubernetes",
+      "PgBouncer",
+      "Latency Profiling",
+      "Incident Response"
+    ]
+  },
+  {
+    "id": "emp-04",
+    "org_id": "org-nexora",
+    "name": "David Kowalski",
+    "email": "david.kowalski@nexora.io",
+    "role": "Head of Security Engineering",
+    "department": "Security & Identity",
+    "tenure_years": 4.2,
+    "status": "active",
+    "expertise": [
+      "OAuth2 PKCE",
+      "JWT Rotation",
+      "Redis Locks",
+      "Audit Compliance"
+    ]
+  },
+  {
+    "id": "emp-05",
+    "org_id": "org-nexora",
+    "name": "Sofia Alvarez",
+    "email": "sofia.alvarez@nexora.io",
+    "role": "Senior Backend Engineer",
+    "department": "Platform Engineering",
+    "tenure_years": 2.7,
+    "status": "active",
+    "expertise": [
+      "Node.js",
+      "ETL Pipelines",
+      "Schema Design",
+      "Canary Rollouts"
+    ]
+  },
+  {
+    "id": "emp-06",
+    "org_id": "org-nexora",
+    "name": "Liam OConnor",
+    "email": "liam.oconnor@nexora.io",
+    "role": "Payments Tech Lead",
+    "department": "Payments & FinOps",
+    "tenure_years": 3.5,
+    "status": "active",
+    "expertise": [
+      "Idempotency Keys",
+      "Stripe Webhooks",
+      "Double-Entry Ledger"
+    ]
+  },
+  {
+    "id": "emp-07",
+    "org_id": "org-nexora",
+    "name": "Hannah Brooks",
+    "email": "hannah.brooks@nexora.io",
+    "role": "Staff Product Engineer",
+    "department": "Payments & FinOps",
+    "tenure_years": 4.1,
+    "status": "transitioning",
+    "expertise": [
+      "Settlement Reconciliation",
+      "Retry Queues",
+      "Rate Limiting"
+    ]
+  },
+  {
+    "id": "emp-08",
+    "org_id": "org-nexora",
+    "name": "Arjun Mehta",
+    "email": "arjun.mehta@nexora.io",
+    "role": "Lead ML Systems Engineer",
+    "department": "Search & AI Systems",
+    "tenure_years": 3.1,
+    "status": "active",
+    "expertise": [
+      "HNSW Vector Index",
+      "Hybrid RAG",
+      "Embedding Pipelines"
+    ]
+  },
+  {
+    "id": "emp-09",
+    "org_id": "org-nexora",
+    "name": "Claire Dupont",
+    "email": "claire.dupont@nexora.io",
+    "role": "Senior Identity Engineer",
+    "department": "Security & Identity",
+    "tenure_years": 2.3,
+    "status": "departed",
+    "expertise": [
+      "Session Store",
+      "Refresh Token Rotation",
+      "SSO SAML"
+    ]
+  },
+  {
+    "id": "emp-10",
+    "org_id": "org-nexora",
+    "name": "Noah Takahashi",
+    "email": "noah.takahashi@nexora.io",
+    "role": "Platform Performance Engineer",
+    "department": "Backend Infrastructure",
+    "tenure_years": 2.9,
+    "status": "active",
+    "expertise": [
+      "gRPC",
+      "Read Replicas",
+      "Cache Stampede Mitigation"
+    ]
+  },
+  {
+    "id": "emp-11",
+    "org_id": "org-nexora",
+    "name": "Rachel Kim",
+    "email": "rachel.kim@nexora.io",
+    "role": "Engineering Program Manager",
+    "department": "Platform Engineering",
+    "tenure_years": 3.6,
+    "status": "active",
+    "expertise": [
+      "Release Readiness",
+      "Postmortems",
+      "Cross-Team Governance"
+    ]
+  },
+  {
+    "id": "emp-12",
+    "org_id": "org-nexora",
+    "name": "Victor Morales",
+    "email": "victor.morales@nexora.io",
+    "role": "Search Relevance Engineer",
+    "department": "Search & AI Systems",
+    "tenure_years": 1.8,
+    "status": "active",
+    "expertise": [
+      "BM25 Ranking",
+      "Chunking",
+      "Evaluation Harnesses"
+    ]
+  }
+]

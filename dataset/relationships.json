@@ -1,0 +1,1793 @@
+[
+  {
+    "id": "REL-001",
+    "org_id": "org-nexora",
+    "source_id": "REC-001",
+    "target_id": "REC-016",
+    "relation_type": "escalated_via",
+    "weight": 0.92,
+    "description": "Architecture review followed by urgent customer timeout email escalation"
+  },
+  {
+    "id": "REL-002",
+    "org_id": "org-nexora",
+    "source_id": "REC-016",
+    "target_id": "REC-031",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "Timeout telemetry triggered RFC-014 storage engine benchmark"
+  },
+  {
+    "id": "REL-003",
+    "org_id": "org-nexora",
+    "source_id": "REC-031",
+    "target_id": "REC-046",
+    "relation_type": "discussed_in",
+    "weight": 0.92,
+    "description": "Benchmark evaluated in Vitess vs MongoDB engineering thread"
+  },
+  {
+    "id": "REL-004",
+    "org_id": "org-nexora",
+    "source_id": "REC-046",
+    "target_id": "REC-066",
+    "relation_type": "decided_in",
+    "weight": 0.92,
+    "description": "Technical consensus formalized in ADR-001 MongoDB migration decision"
+  },
+  {
+    "id": "REL-005",
+    "org_id": "org-nexora",
+    "source_id": "REC-066",
+    "target_id": "REC-002",
+    "relation_type": "followed_up_by",
+    "weight": 0.92,
+    "description": "Migration decision executed via dual-write cutover planning"
+  },
+  {
+    "id": "REL-006",
+    "org_id": "org-nexora",
+    "source_id": "REC-002",
+    "target_id": "REC-017",
+    "relation_type": "followed_up_by",
+    "weight": 0.92,
+    "description": "Shadow-write validation approved in cutover authorization email"
+  },
+  {
+    "id": "REL-007",
+    "org_id": "org-nexora",
+    "source_id": "REC-003",
+    "target_id": "REC-018",
+    "relation_type": "resolved_by",
+    "weight": 0.92,
+    "description": "Post-cutover socket saturation resolved by maxPoolSize=15 hotfix"
+  },
+  {
+    "id": "REL-008",
+    "org_id": "org-nexora",
+    "source_id": "REC-018",
+    "target_id": "REC-067",
+    "relation_type": "decided_in",
+    "weight": 0.92,
+    "description": "Worker pool cap formalized as ADR-002 standard"
+  },
+  {
+    "id": "REL-009",
+    "org_id": "org-nexora",
+    "source_id": "REC-056",
+    "target_id": "REC-076",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "Problem-solution history consolidated into Project Alpha final report"
+  },
+  {
+    "id": "REL-010",
+    "org_id": "org-nexora",
+    "source_id": "REC-066",
+    "target_id": "REC-076",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "ADR-001 outcomes validated in Project Alpha final report"
+  },
+  {
+    "id": "REL-011",
+    "org_id": "org-nexora",
+    "source_id": "REC-017",
+    "target_id": "REC-076",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "Cutover implementation metrics recorded in final resolution report"
+  },
+  {
+    "id": "REL-012",
+    "org_id": "org-nexora",
+    "source_id": "REC-056",
+    "target_id": "REC-059",
+    "relation_type": "similar_to",
+    "weight": 0.92,
+    "description": "Project Beta connection exhaustion mirrored Project Alpha pool saturation"
+  },
+  {
+    "id": "REL-013",
+    "org_id": "org-nexora",
+    "source_id": "REC-056",
+    "target_id": "REC-006",
+    "relation_type": "triggered_by",
+    "weight": 0.92,
+    "description": "Project Beta incident review referenced Project Alpha REC-056 pooling fix"
+  },
+  {
+    "id": "REL-014",
+    "org_id": "org-nexora",
+    "source_id": "REC-006",
+    "target_id": "REC-048",
+    "relation_type": "discussed_in",
+    "weight": 0.92,
+    "description": "Outage analyzed in PgBouncer session vs transaction pooling thread"
+  },
+  {
+    "id": "REL-015",
+    "org_id": "org-nexora",
+    "source_id": "REC-048",
+    "target_id": "REC-069",
+    "relation_type": "decided_in",
+    "weight": 0.92,
+    "description": "Pooling debate led to ADR-004 PgBouncer standardization"
+  },
+  {
+    "id": "REL-016",
+    "org_id": "org-nexora",
+    "source_id": "REC-069",
+    "target_id": "REC-021",
+    "relation_type": "resolved_by",
+    "weight": 0.92,
+    "description": "ADR-004 rolled out and verified in INC-2025-0618 resolution email"
+  },
+  {
+    "id": "REL-017",
+    "org_id": "org-nexora",
+    "source_id": "REC-021",
+    "target_id": "REC-077",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "PgBouncer production results documented in Project Beta H2 report"
+  },
+  {
+    "id": "REL-018",
+    "org_id": "org-nexora",
+    "source_id": "REC-007",
+    "target_id": "REC-060",
+    "relation_type": "resolved_by",
+    "weight": 0.92,
+    "description": "Cache stampede design resolved Redis thundering-herd CPU spikes"
+  },
+  {
+    "id": "REL-019",
+    "org_id": "org-nexora",
+    "source_id": "REC-060",
+    "target_id": "REC-077",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "Single-flight caching benchmarks captured in Project Beta H2 report"
+  },
+  {
+    "id": "REL-020",
+    "org_id": "org-nexora",
+    "source_id": "REC-024",
+    "target_id": "REC-009",
+    "relation_type": "escalated_via",
+    "weight": 0.92,
+    "description": "Mobile sign-out tickets triggered Project Gamma security postmortem"
+  },
+  {
+    "id": "REL-021",
+    "org_id": "org-nexora",
+    "source_id": "REC-009",
+    "target_id": "REC-050",
+    "relation_type": "discussed_in",
+    "weight": 0.92,
+    "description": "Concurrent refresh token race analyzed in technical thread"
+  },
+  {
+    "id": "REL-022",
+    "org_id": "org-nexora",
+    "source_id": "REC-050",
+    "target_id": "REC-038",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "Grace-window lock algorithm specified in Redis protocol doc"
+  },
+  {
+    "id": "REL-023",
+    "org_id": "org-nexora",
+    "source_id": "REC-050",
+    "target_id": "REC-071",
+    "relation_type": "decided_in",
+    "weight": 0.92,
+    "description": "15-second Redis Lua grace window approved in ADR-006"
+  },
+  {
+    "id": "REL-024",
+    "org_id": "org-nexora",
+    "source_id": "REC-071",
+    "target_id": "REC-061",
+    "relation_type": "resolved_by",
+    "weight": 0.92,
+    "description": "ADR-006 eliminated unexpected mobile sign-outs"
+  },
+  {
+    "id": "REL-025",
+    "org_id": "org-nexora",
+    "source_id": "REC-025",
+    "target_id": "REC-039",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "Departing engineer Claire Dupont preserved auth knowledge in continuity manual"
+  },
+  {
+    "id": "REL-026",
+    "org_id": "org-nexora",
+    "source_id": "REC-061",
+    "target_id": "REC-078",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "Auth resolution verified in Project Gamma SOC2 & handoff report"
+  },
+  {
+    "id": "REL-027",
+    "org_id": "org-nexora",
+    "source_id": "REC-011",
+    "target_id": "REC-026",
+    "relation_type": "followed_up_by",
+    "weight": 0.92,
+    "description": "Ledger workshop followed by isolation lock benchmarks"
+  },
+  {
+    "id": "REL-028",
+    "org_id": "org-nexora",
+    "source_id": "REC-026",
+    "target_id": "REC-052",
+    "relation_type": "discussed_in",
+    "weight": 0.92,
+    "description": "Escrow contention debated and resolved via 16-way sharding"
+  },
+  {
+    "id": "REL-029",
+    "org_id": "org-nexora",
+    "source_id": "REC-052",
+    "target_id": "REC-072",
+    "relation_type": "decided_in",
+    "weight": 0.92,
+    "description": "Escrow sharding formalized in ADR-007"
+  },
+  {
+    "id": "REL-030",
+    "org_id": "org-nexora",
+    "source_id": "REC-027",
+    "target_id": "REC-012",
+    "relation_type": "escalated_via",
+    "weight": 0.92,
+    "description": "Duplicate settlement alert triggered emergency incident review"
+  },
+  {
+    "id": "REL-031",
+    "org_id": "org-nexora",
+    "source_id": "REC-012",
+    "target_id": "REC-053",
+    "relation_type": "discussed_in",
+    "weight": 0.92,
+    "description": "Sync vs async webhook pipeline debated post-incident"
+  },
+  {
+    "id": "REL-032",
+    "org_id": "org-nexora",
+    "source_id": "REC-053",
+    "target_id": "REC-041",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "Idempotent outbox design captured in webhook ingestion guide"
+  },
+  {
+    "id": "REL-033",
+    "org_id": "org-nexora",
+    "source_id": "REC-053",
+    "target_id": "REC-073",
+    "relation_type": "decided_in",
+    "weight": 0.92,
+    "description": "Async BullMQ + webhook_inbox constraint approved in ADR-008"
+  },
+  {
+    "id": "REL-034",
+    "org_id": "org-nexora",
+    "source_id": "REC-073",
+    "target_id": "REC-063",
+    "relation_type": "resolved_by",
+    "weight": 0.92,
+    "description": "ADR-008 eliminated duplicate invoices under retry storms"
+  },
+  {
+    "id": "REL-035",
+    "org_id": "org-nexora",
+    "source_id": "REC-063",
+    "target_id": "REC-028",
+    "relation_type": "followed_up_by",
+    "weight": 0.92,
+    "description": "Chaos test sign-off confirmed zero duplicate settlements"
+  },
+  {
+    "id": "REL-036",
+    "org_id": "org-nexora",
+    "source_id": "REC-028",
+    "target_id": "REC-079",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "Payment reliability verified in Project Delta annual report"
+  },
+  {
+    "id": "REL-037",
+    "org_id": "org-nexora",
+    "source_id": "REC-014",
+    "target_id": "REC-029",
+    "relation_type": "followed_up_by",
+    "weight": 0.92,
+    "description": "Phoenix kickoff followed by Recall@5 evaluation email"
+  },
+  {
+    "id": "REL-038",
+    "org_id": "org-nexora",
+    "source_id": "REC-029",
+    "target_id": "REC-054",
+    "relation_type": "discussed_in",
+    "weight": 0.92,
+    "description": "BM25 + RRF + graph expansion weights tuned in engineering thread"
+  },
+  {
+    "id": "REL-039",
+    "org_id": "org-nexora",
+    "source_id": "REC-054",
+    "target_id": "REC-074",
+    "relation_type": "decided_in",
+    "weight": 0.92,
+    "description": "Hybrid RRF + 1-hop graph RAG standardized in ADR-009"
+  },
+  {
+    "id": "REL-040",
+    "org_id": "org-nexora",
+    "source_id": "REC-074",
+    "target_id": "REC-064",
+    "relation_type": "resolved_by",
+    "weight": 0.92,
+    "description": "ADR-009 solved cold-start misses on exact technical IDs"
+  },
+  {
+    "id": "REL-041",
+    "org_id": "org-nexora",
+    "source_id": "REC-015",
+    "target_id": "REC-075",
+    "relation_type": "decided_in",
+    "weight": 0.92,
+    "description": "Latency & grounding review formalized abstention gate in ADR-010"
+  },
+  {
+    "id": "REL-042",
+    "org_id": "org-nexora",
+    "source_id": "REC-075",
+    "target_id": "REC-065",
+    "relation_type": "resolved_by",
+    "weight": 0.92,
+    "description": "ADR-010 eliminated ungrounded answers and cut latency to 162ms"
+  },
+  {
+    "id": "REL-043",
+    "org_id": "org-nexora",
+    "source_id": "REC-065",
+    "target_id": "REC-030",
+    "relation_type": "followed_up_by",
+    "weight": 0.92,
+    "description": "Production GA readiness metrics shared across engineering"
+  },
+  {
+    "id": "REL-044",
+    "org_id": "org-nexora",
+    "source_id": "REC-030",
+    "target_id": "REC-080",
+    "relation_type": "documented_in",
+    "weight": 0.92,
+    "description": "Phoenix GA impact metrics published in organizational memory report"
+  },
+  {
+    "id": "REL-045",
+    "org_id": "org-nexora",
+    "source_id": "REC-001",
+    "target_id": "REC-031",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-001 and REC-031"
+  },
+  {
+    "id": "REL-046",
+    "org_id": "org-nexora",
+    "source_id": "REC-001",
+    "target_id": "REC-046",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-001 and REC-046"
+  },
+  {
+    "id": "REL-047",
+    "org_id": "org-nexora",
+    "source_id": "REC-001",
+    "target_id": "REC-066",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-001 and REC-066"
+  },
+  {
+    "id": "REL-048",
+    "org_id": "org-nexora",
+    "source_id": "REC-002",
+    "target_id": "REC-032",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-002 and REC-032"
+  },
+  {
+    "id": "REL-049",
+    "org_id": "org-nexora",
+    "source_id": "REC-002",
+    "target_id": "REC-076",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-002 and REC-076"
+  },
+  {
+    "id": "REL-050",
+    "org_id": "org-nexora",
+    "source_id": "REC-003",
+    "target_id": "REC-056",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-003 and REC-056"
+  },
+  {
+    "id": "REL-051",
+    "org_id": "org-nexora",
+    "source_id": "REC-003",
+    "target_id": "REC-067",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-003 and REC-067"
+  },
+  {
+    "id": "REL-052",
+    "org_id": "org-nexora",
+    "source_id": "REC-003",
+    "target_id": "REC-076",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-003 and REC-076"
+  },
+  {
+    "id": "REL-053",
+    "org_id": "org-nexora",
+    "source_id": "REC-004",
+    "target_id": "REC-001",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-004 and REC-001"
+  },
+  {
+    "id": "REL-054",
+    "org_id": "org-nexora",
+    "source_id": "REC-004",
+    "target_id": "REC-003",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-004 and REC-003"
+  },
+  {
+    "id": "REL-055",
+    "org_id": "org-nexora",
+    "source_id": "REC-004",
+    "target_id": "REC-076",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-004 and REC-076"
+  },
+  {
+    "id": "REL-056",
+    "org_id": "org-nexora",
+    "source_id": "REC-004",
+    "target_id": "REC-006",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-004 and REC-006"
+  },
+  {
+    "id": "REL-057",
+    "org_id": "org-nexora",
+    "source_id": "REC-005",
+    "target_id": "REC-020",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-005 and REC-020"
+  },
+  {
+    "id": "REL-058",
+    "org_id": "org-nexora",
+    "source_id": "REC-005",
+    "target_id": "REC-034",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-005 and REC-034"
+  },
+  {
+    "id": "REL-059",
+    "org_id": "org-nexora",
+    "source_id": "REC-005",
+    "target_id": "REC-006",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-005 and REC-006"
+  },
+  {
+    "id": "REL-060",
+    "org_id": "org-nexora",
+    "source_id": "REC-006",
+    "target_id": "REC-021",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-006 and REC-021"
+  },
+  {
+    "id": "REL-061",
+    "org_id": "org-nexora",
+    "source_id": "REC-006",
+    "target_id": "REC-059",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-006 and REC-059"
+  },
+  {
+    "id": "REL-062",
+    "org_id": "org-nexora",
+    "source_id": "REC-006",
+    "target_id": "REC-069",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-006 and REC-069"
+  },
+  {
+    "id": "REL-063",
+    "org_id": "org-nexora",
+    "source_id": "REC-007",
+    "target_id": "REC-022",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-007 and REC-022"
+  },
+  {
+    "id": "REL-064",
+    "org_id": "org-nexora",
+    "source_id": "REC-007",
+    "target_id": "REC-036",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-007 and REC-036"
+  },
+  {
+    "id": "REL-065",
+    "org_id": "org-nexora",
+    "source_id": "REC-008",
+    "target_id": "REC-066",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-008 and REC-066"
+  },
+  {
+    "id": "REL-066",
+    "org_id": "org-nexora",
+    "source_id": "REC-008",
+    "target_id": "REC-069",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-008 and REC-069"
+  },
+  {
+    "id": "REL-067",
+    "org_id": "org-nexora",
+    "source_id": "REC-008",
+    "target_id": "REC-077",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-008 and REC-077"
+  },
+  {
+    "id": "REL-068",
+    "org_id": "org-nexora",
+    "source_id": "REC-009",
+    "target_id": "REC-061",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-009 and REC-061"
+  },
+  {
+    "id": "REL-069",
+    "org_id": "org-nexora",
+    "source_id": "REC-009",
+    "target_id": "REC-071",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-009 and REC-071"
+  },
+  {
+    "id": "REL-070",
+    "org_id": "org-nexora",
+    "source_id": "REC-009",
+    "target_id": "REC-078",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-009 and REC-078"
+  },
+  {
+    "id": "REL-071",
+    "org_id": "org-nexora",
+    "source_id": "REC-010",
+    "target_id": "REC-025",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-010 and REC-025"
+  },
+  {
+    "id": "REL-072",
+    "org_id": "org-nexora",
+    "source_id": "REC-010",
+    "target_id": "REC-039",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-010 and REC-039"
+  },
+  {
+    "id": "REL-073",
+    "org_id": "org-nexora",
+    "source_id": "REC-010",
+    "target_id": "REC-071",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-010 and REC-071"
+  },
+  {
+    "id": "REL-074",
+    "org_id": "org-nexora",
+    "source_id": "REC-010",
+    "target_id": "REC-078",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-010 and REC-078"
+  },
+  {
+    "id": "REL-075",
+    "org_id": "org-nexora",
+    "source_id": "REC-011",
+    "target_id": "REC-040",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-011 and REC-040"
+  },
+  {
+    "id": "REL-076",
+    "org_id": "org-nexora",
+    "source_id": "REC-011",
+    "target_id": "REC-072",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-011 and REC-072"
+  },
+  {
+    "id": "REL-077",
+    "org_id": "org-nexora",
+    "source_id": "REC-012",
+    "target_id": "REC-063",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-012 and REC-063"
+  },
+  {
+    "id": "REL-078",
+    "org_id": "org-nexora",
+    "source_id": "REC-012",
+    "target_id": "REC-073",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-012 and REC-073"
+  },
+  {
+    "id": "REL-079",
+    "org_id": "org-nexora",
+    "source_id": "REC-012",
+    "target_id": "REC-079",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-012 and REC-079"
+  },
+  {
+    "id": "REL-080",
+    "org_id": "org-nexora",
+    "source_id": "REC-013",
+    "target_id": "REC-028",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-013 and REC-028"
+  },
+  {
+    "id": "REL-081",
+    "org_id": "org-nexora",
+    "source_id": "REC-013",
+    "target_id": "REC-073",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-013 and REC-073"
+  },
+  {
+    "id": "REL-082",
+    "org_id": "org-nexora",
+    "source_id": "REC-013",
+    "target_id": "REC-079",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-013 and REC-079"
+  },
+  {
+    "id": "REL-083",
+    "org_id": "org-nexora",
+    "source_id": "REC-014",
+    "target_id": "REC-043",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-014 and REC-043"
+  },
+  {
+    "id": "REL-084",
+    "org_id": "org-nexora",
+    "source_id": "REC-014",
+    "target_id": "REC-054",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-014 and REC-054"
+  },
+  {
+    "id": "REL-085",
+    "org_id": "org-nexora",
+    "source_id": "REC-014",
+    "target_id": "REC-074",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-014 and REC-074"
+  },
+  {
+    "id": "REL-086",
+    "org_id": "org-nexora",
+    "source_id": "REC-015",
+    "target_id": "REC-030",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-015 and REC-030"
+  },
+  {
+    "id": "REL-087",
+    "org_id": "org-nexora",
+    "source_id": "REC-015",
+    "target_id": "REC-055",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-015 and REC-055"
+  },
+  {
+    "id": "REL-088",
+    "org_id": "org-nexora",
+    "source_id": "REC-015",
+    "target_id": "REC-065",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-015 and REC-065"
+  },
+  {
+    "id": "REL-089",
+    "org_id": "org-nexora",
+    "source_id": "REC-015",
+    "target_id": "REC-080",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-015 and REC-080"
+  },
+  {
+    "id": "REL-090",
+    "org_id": "org-nexora",
+    "source_id": "REC-016",
+    "target_id": "REC-046",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-016 and REC-046"
+  },
+  {
+    "id": "REL-091",
+    "org_id": "org-nexora",
+    "source_id": "REC-016",
+    "target_id": "REC-056",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-016 and REC-056"
+  },
+  {
+    "id": "REL-092",
+    "org_id": "org-nexora",
+    "source_id": "REC-017",
+    "target_id": "REC-066",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-017 and REC-066"
+  },
+  {
+    "id": "REL-093",
+    "org_id": "org-nexora",
+    "source_id": "REC-018",
+    "target_id": "REC-056",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-018 and REC-056"
+  },
+  {
+    "id": "REL-094",
+    "org_id": "org-nexora",
+    "source_id": "REC-018",
+    "target_id": "REC-076",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-018 and REC-076"
+  },
+  {
+    "id": "REL-095",
+    "org_id": "org-nexora",
+    "source_id": "REC-019",
+    "target_id": "REC-033",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-019 and REC-033"
+  },
+  {
+    "id": "REL-096",
+    "org_id": "org-nexora",
+    "source_id": "REC-019",
+    "target_id": "REC-066",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-019 and REC-066"
+  },
+  {
+    "id": "REL-097",
+    "org_id": "org-nexora",
+    "source_id": "REC-019",
+    "target_id": "REC-076",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-019 and REC-076"
+  },
+  {
+    "id": "REL-098",
+    "org_id": "org-nexora",
+    "source_id": "REC-020",
+    "target_id": "REC-006",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-020 and REC-006"
+  },
+  {
+    "id": "REL-099",
+    "org_id": "org-nexora",
+    "source_id": "REC-020",
+    "target_id": "REC-059",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-020 and REC-059"
+  },
+  {
+    "id": "REL-100",
+    "org_id": "org-nexora",
+    "source_id": "REC-021",
+    "target_id": "REC-056",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-021 and REC-056"
+  },
+  {
+    "id": "REL-101",
+    "org_id": "org-nexora",
+    "source_id": "REC-021",
+    "target_id": "REC-059",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-021 and REC-059"
+  },
+  {
+    "id": "REL-102",
+    "org_id": "org-nexora",
+    "source_id": "REC-022",
+    "target_id": "REC-060",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-022 and REC-060"
+  },
+  {
+    "id": "REL-103",
+    "org_id": "org-nexora",
+    "source_id": "REC-023",
+    "target_id": "REC-056",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-023 and REC-056"
+  },
+  {
+    "id": "REL-104",
+    "org_id": "org-nexora",
+    "source_id": "REC-023",
+    "target_id": "REC-059",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-023 and REC-059"
+  },
+  {
+    "id": "REL-105",
+    "org_id": "org-nexora",
+    "source_id": "REC-023",
+    "target_id": "REC-077",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-023 and REC-077"
+  },
+  {
+    "id": "REL-106",
+    "org_id": "org-nexora",
+    "source_id": "REC-024",
+    "target_id": "REC-050",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-024 and REC-050"
+  },
+  {
+    "id": "REL-107",
+    "org_id": "org-nexora",
+    "source_id": "REC-024",
+    "target_id": "REC-061",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-024 and REC-061"
+  },
+  {
+    "id": "REL-108",
+    "org_id": "org-nexora",
+    "source_id": "REC-025",
+    "target_id": "REC-061",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-025 and REC-061"
+  },
+  {
+    "id": "REL-109",
+    "org_id": "org-nexora",
+    "source_id": "REC-025",
+    "target_id": "REC-071",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-025 and REC-071"
+  },
+  {
+    "id": "REL-110",
+    "org_id": "org-nexora",
+    "source_id": "REC-025",
+    "target_id": "REC-078",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-025 and REC-078"
+  },
+  {
+    "id": "REL-111",
+    "org_id": "org-nexora",
+    "source_id": "REC-026",
+    "target_id": "REC-072",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-026 and REC-072"
+  },
+  {
+    "id": "REL-112",
+    "org_id": "org-nexora",
+    "source_id": "REC-027",
+    "target_id": "REC-053",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-027 and REC-053"
+  },
+  {
+    "id": "REL-113",
+    "org_id": "org-nexora",
+    "source_id": "REC-027",
+    "target_id": "REC-063",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-027 and REC-063"
+  },
+  {
+    "id": "REL-114",
+    "org_id": "org-nexora",
+    "source_id": "REC-027",
+    "target_id": "REC-073",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-027 and REC-073"
+  },
+  {
+    "id": "REL-115",
+    "org_id": "org-nexora",
+    "source_id": "REC-028",
+    "target_id": "REC-073",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-028 and REC-073"
+  },
+  {
+    "id": "REL-116",
+    "org_id": "org-nexora",
+    "source_id": "REC-029",
+    "target_id": "REC-074",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-029 and REC-074"
+  },
+  {
+    "id": "REL-117",
+    "org_id": "org-nexora",
+    "source_id": "REC-030",
+    "target_id": "REC-075",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-030 and REC-075"
+  },
+  {
+    "id": "REL-118",
+    "org_id": "org-nexora",
+    "source_id": "REC-031",
+    "target_id": "REC-066",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-031 and REC-066"
+  },
+  {
+    "id": "REL-119",
+    "org_id": "org-nexora",
+    "source_id": "REC-032",
+    "target_id": "REC-066",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-032 and REC-066"
+  },
+  {
+    "id": "REL-120",
+    "org_id": "org-nexora",
+    "source_id": "REC-032",
+    "target_id": "REC-076",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-032 and REC-076"
+  },
+  {
+    "id": "REL-121",
+    "org_id": "org-nexora",
+    "source_id": "REC-033",
+    "target_id": "REC-066",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-033 and REC-066"
+  },
+  {
+    "id": "REL-122",
+    "org_id": "org-nexora",
+    "source_id": "REC-033",
+    "target_id": "REC-067",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-033 and REC-067"
+  },
+  {
+    "id": "REL-123",
+    "org_id": "org-nexora",
+    "source_id": "REC-033",
+    "target_id": "REC-076",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-033 and REC-076"
+  },
+  {
+    "id": "REL-124",
+    "org_id": "org-nexora",
+    "source_id": "REC-034",
+    "target_id": "REC-035",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-034 and REC-035"
+  },
+  {
+    "id": "REL-125",
+    "org_id": "org-nexora",
+    "source_id": "REC-035",
+    "target_id": "REC-006",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-035 and REC-006"
+  },
+  {
+    "id": "REL-126",
+    "org_id": "org-nexora",
+    "source_id": "REC-035",
+    "target_id": "REC-021",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-035 and REC-021"
+  },
+  {
+    "id": "REL-127",
+    "org_id": "org-nexora",
+    "source_id": "REC-035",
+    "target_id": "REC-059",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-035 and REC-059"
+  },
+  {
+    "id": "REL-128",
+    "org_id": "org-nexora",
+    "source_id": "REC-035",
+    "target_id": "REC-069",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-035 and REC-069"
+  },
+  {
+    "id": "REL-129",
+    "org_id": "org-nexora",
+    "source_id": "REC-036",
+    "target_id": "REC-022",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-036 and REC-022"
+  },
+  {
+    "id": "REL-130",
+    "org_id": "org-nexora",
+    "source_id": "REC-036",
+    "target_id": "REC-060",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-036 and REC-060"
+  },
+  {
+    "id": "REL-131",
+    "org_id": "org-nexora",
+    "source_id": "REC-037",
+    "target_id": "REC-009",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-037 and REC-009"
+  },
+  {
+    "id": "REL-132",
+    "org_id": "org-nexora",
+    "source_id": "REC-037",
+    "target_id": "REC-038",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-037 and REC-038"
+  },
+  {
+    "id": "REL-133",
+    "org_id": "org-nexora",
+    "source_id": "REC-037",
+    "target_id": "REC-070",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-037 and REC-070"
+  },
+  {
+    "id": "REL-134",
+    "org_id": "org-nexora",
+    "source_id": "REC-038",
+    "target_id": "REC-009",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-038 and REC-009"
+  },
+  {
+    "id": "REL-135",
+    "org_id": "org-nexora",
+    "source_id": "REC-038",
+    "target_id": "REC-061",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-038 and REC-061"
+  },
+  {
+    "id": "REL-136",
+    "org_id": "org-nexora",
+    "source_id": "REC-038",
+    "target_id": "REC-071",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-038 and REC-071"
+  },
+  {
+    "id": "REL-137",
+    "org_id": "org-nexora",
+    "source_id": "REC-039",
+    "target_id": "REC-078",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-039 and REC-078"
+  },
+  {
+    "id": "REL-138",
+    "org_id": "org-nexora",
+    "source_id": "REC-040",
+    "target_id": "REC-026",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-040 and REC-026"
+  },
+  {
+    "id": "REL-139",
+    "org_id": "org-nexora",
+    "source_id": "REC-040",
+    "target_id": "REC-072",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-040 and REC-072"
+  },
+  {
+    "id": "REL-140",
+    "org_id": "org-nexora",
+    "source_id": "REC-041",
+    "target_id": "REC-012",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-041 and REC-012"
+  },
+  {
+    "id": "REL-141",
+    "org_id": "org-nexora",
+    "source_id": "REC-041",
+    "target_id": "REC-063",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-041 and REC-063"
+  },
+  {
+    "id": "REL-142",
+    "org_id": "org-nexora",
+    "source_id": "REC-041",
+    "target_id": "REC-073",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-041 and REC-073"
+  },
+  {
+    "id": "REL-143",
+    "org_id": "org-nexora",
+    "source_id": "REC-042",
+    "target_id": "REC-013",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-042 and REC-013"
+  },
+  {
+    "id": "REL-144",
+    "org_id": "org-nexora",
+    "source_id": "REC-042",
+    "target_id": "REC-079",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-042 and REC-079"
+  },
+  {
+    "id": "REL-145",
+    "org_id": "org-nexora",
+    "source_id": "REC-043",
+    "target_id": "REC-029",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-043 and REC-029"
+  },
+  {
+    "id": "REL-146",
+    "org_id": "org-nexora",
+    "source_id": "REC-043",
+    "target_id": "REC-054",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-043 and REC-054"
+  },
+  {
+    "id": "REL-147",
+    "org_id": "org-nexora",
+    "source_id": "REC-043",
+    "target_id": "REC-074",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-043 and REC-074"
+  },
+  {
+    "id": "REL-148",
+    "org_id": "org-nexora",
+    "source_id": "REC-044",
+    "target_id": "REC-043",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-044 and REC-043"
+  },
+  {
+    "id": "REL-149",
+    "org_id": "org-nexora",
+    "source_id": "REC-044",
+    "target_id": "REC-055",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-044 and REC-055"
+  },
+  {
+    "id": "REL-150",
+    "org_id": "org-nexora",
+    "source_id": "REC-045",
+    "target_id": "REC-043",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-045 and REC-043"
+  },
+  {
+    "id": "REL-151",
+    "org_id": "org-nexora",
+    "source_id": "REC-045",
+    "target_id": "REC-075",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-045 and REC-075"
+  },
+  {
+    "id": "REL-152",
+    "org_id": "org-nexora",
+    "source_id": "REC-045",
+    "target_id": "REC-080",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-045 and REC-080"
+  },
+  {
+    "id": "REL-153",
+    "org_id": "org-nexora",
+    "source_id": "REC-047",
+    "target_id": "REC-002",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-047 and REC-002"
+  },
+  {
+    "id": "REL-154",
+    "org_id": "org-nexora",
+    "source_id": "REC-047",
+    "target_id": "REC-032",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-047 and REC-032"
+  },
+  {
+    "id": "REL-155",
+    "org_id": "org-nexora",
+    "source_id": "REC-048",
+    "target_id": "REC-035",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-048 and REC-035"
+  },
+  {
+    "id": "REL-156",
+    "org_id": "org-nexora",
+    "source_id": "REC-048",
+    "target_id": "REC-059",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-048 and REC-059"
+  },
+  {
+    "id": "REL-157",
+    "org_id": "org-nexora",
+    "source_id": "REC-049",
+    "target_id": "REC-006",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-049 and REC-006"
+  },
+  {
+    "id": "REL-158",
+    "org_id": "org-nexora",
+    "source_id": "REC-049",
+    "target_id": "REC-068",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-049 and REC-068"
+  },
+  {
+    "id": "REL-159",
+    "org_id": "org-nexora",
+    "source_id": "REC-050",
+    "target_id": "REC-061",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-050 and REC-061"
+  },
+  {
+    "id": "REL-160",
+    "org_id": "org-nexora",
+    "source_id": "REC-051",
+    "target_id": "REC-037",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-051 and REC-037"
+  },
+  {
+    "id": "REL-161",
+    "org_id": "org-nexora",
+    "source_id": "REC-051",
+    "target_id": "REC-070",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-051 and REC-070"
+  },
+  {
+    "id": "REL-162",
+    "org_id": "org-nexora",
+    "source_id": "REC-052",
+    "target_id": "REC-040",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-052 and REC-040"
+  },
+  {
+    "id": "REL-163",
+    "org_id": "org-nexora",
+    "source_id": "REC-052",
+    "target_id": "REC-062",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-052 and REC-062"
+  },
+  {
+    "id": "REL-164",
+    "org_id": "org-nexora",
+    "source_id": "REC-053",
+    "target_id": "REC-063",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-053 and REC-063"
+  },
+  {
+    "id": "REL-165",
+    "org_id": "org-nexora",
+    "source_id": "REC-055",
+    "target_id": "REC-065",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-055 and REC-065"
+  },
+  {
+    "id": "REL-166",
+    "org_id": "org-nexora",
+    "source_id": "REC-055",
+    "target_id": "REC-075",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-055 and REC-075"
+  },
+  {
+    "id": "REL-167",
+    "org_id": "org-nexora",
+    "source_id": "REC-056",
+    "target_id": "REC-001",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-056 and REC-001"
+  },
+  {
+    "id": "REL-168",
+    "org_id": "org-nexora",
+    "source_id": "REC-056",
+    "target_id": "REC-066",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-056 and REC-066"
+  },
+  {
+    "id": "REL-169",
+    "org_id": "org-nexora",
+    "source_id": "REC-056",
+    "target_id": "REC-067",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-056 and REC-067"
+  },
+  {
+    "id": "REL-170",
+    "org_id": "org-nexora",
+    "source_id": "REC-057",
+    "target_id": "REC-002",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-057 and REC-002"
+  },
+  {
+    "id": "REL-171",
+    "org_id": "org-nexora",
+    "source_id": "REC-057",
+    "target_id": "REC-047",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-057 and REC-047"
+  },
+  {
+    "id": "REL-172",
+    "org_id": "org-nexora",
+    "source_id": "REC-057",
+    "target_id": "REC-076",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-057 and REC-076"
+  },
+  {
+    "id": "REL-173",
+    "org_id": "org-nexora",
+    "source_id": "REC-058",
+    "target_id": "REC-032",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-058 and REC-032"
+  },
+  {
+    "id": "REL-174",
+    "org_id": "org-nexora",
+    "source_id": "REC-058",
+    "target_id": "REC-076",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-058 and REC-076"
+  },
+  {
+    "id": "REL-175",
+    "org_id": "org-nexora",
+    "source_id": "REC-059",
+    "target_id": "REC-069",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-059 and REC-069"
+  },
+  {
+    "id": "REL-176",
+    "org_id": "org-nexora",
+    "source_id": "REC-059",
+    "target_id": "REC-077",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-059 and REC-077"
+  },
+  {
+    "id": "REL-177",
+    "org_id": "org-nexora",
+    "source_id": "REC-062",
+    "target_id": "REC-072",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-062 and REC-072"
+  },
+  {
+    "id": "REL-178",
+    "org_id": "org-nexora",
+    "source_id": "REC-062",
+    "target_id": "REC-079",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-062 and REC-079"
+  },
+  {
+    "id": "REL-179",
+    "org_id": "org-nexora",
+    "source_id": "REC-063",
+    "target_id": "REC-079",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-063 and REC-079"
+  },
+  {
+    "id": "REL-180",
+    "org_id": "org-nexora",
+    "source_id": "REC-064",
+    "target_id": "REC-014",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-064 and REC-014"
+  },
+  {
+    "id": "REL-181",
+    "org_id": "org-nexora",
+    "source_id": "REC-064",
+    "target_id": "REC-029",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-064 and REC-029"
+  },
+  {
+    "id": "REL-182",
+    "org_id": "org-nexora",
+    "source_id": "REC-064",
+    "target_id": "REC-054",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-064 and REC-054"
+  },
+  {
+    "id": "REL-183",
+    "org_id": "org-nexora",
+    "source_id": "REC-065",
+    "target_id": "REC-080",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-065 and REC-080"
+  },
+  {
+    "id": "REL-184",
+    "org_id": "org-nexora",
+    "source_id": "REC-066",
+    "target_id": "REC-016",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-066 and REC-016"
+  },
+  {
+    "id": "REL-185",
+    "org_id": "org-nexora",
+    "source_id": "REC-067",
+    "target_id": "REC-076",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-067 and REC-076"
+  },
+  {
+    "id": "REL-186",
+    "org_id": "org-nexora",
+    "source_id": "REC-068",
+    "target_id": "REC-077",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-068 and REC-077"
+  },
+  {
+    "id": "REL-187",
+    "org_id": "org-nexora",
+    "source_id": "REC-069",
+    "target_id": "REC-056",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-069 and REC-056"
+  },
+  {
+    "id": "REL-188",
+    "org_id": "org-nexora",
+    "source_id": "REC-069",
+    "target_id": "REC-077",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-069 and REC-077"
+  },
+  {
+    "id": "REL-189",
+    "org_id": "org-nexora",
+    "source_id": "REC-070",
+    "target_id": "REC-078",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-070 and REC-078"
+  },
+  {
+    "id": "REL-190",
+    "org_id": "org-nexora",
+    "source_id": "REC-071",
+    "target_id": "REC-024",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-071 and REC-024"
+  },
+  {
+    "id": "REL-191",
+    "org_id": "org-nexora",
+    "source_id": "REC-071",
+    "target_id": "REC-078",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-071 and REC-078"
+  },
+  {
+    "id": "REL-192",
+    "org_id": "org-nexora",
+    "source_id": "REC-072",
+    "target_id": "REC-079",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-072 and REC-079"
+  },
+  {
+    "id": "REL-193",
+    "org_id": "org-nexora",
+    "source_id": "REC-073",
+    "target_id": "REC-079",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-073 and REC-079"
+  },
+  {
+    "id": "REL-194",
+    "org_id": "org-nexora",
+    "source_id": "REC-074",
+    "target_id": "REC-080",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-074 and REC-080"
+  },
+  {
+    "id": "REL-195",
+    "org_id": "org-nexora",
+    "source_id": "REC-075",
+    "target_id": "REC-080",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-075 and REC-080"
+  },
+  {
+    "id": "REL-196",
+    "org_id": "org-nexora",
+    "source_id": "REC-076",
+    "target_id": "REC-001",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-076 and REC-001"
+  },
+  {
+    "id": "REL-197",
+    "org_id": "org-nexora",
+    "source_id": "REC-077",
+    "target_id": "REC-006",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-077 and REC-006"
+  },
+  {
+    "id": "REL-198",
+    "org_id": "org-nexora",
+    "source_id": "REC-080",
+    "target_id": "REC-014",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-080 and REC-014"
+  },
+  {
+    "id": "REL-199",
+    "org_id": "org-nexora",
+    "source_id": "REC-080",
+    "target_id": "REC-043",
+    "relation_type": "followed_up_by",
+    "weight": 0.78,
+    "description": "Linked organizational context between REC-080 and REC-043"
+  }
+]

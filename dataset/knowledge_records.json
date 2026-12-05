@@ -1,0 +1,2829 @@
+[
+  {
+    "id": "REC-001",
+    "org_id": "org-nexora",
+    "title": "Project Alpha Emergency Architecture Review: MySQL Lock Contention",
+    "content": "Minutes from the emergency architecture review convened by Elena Vance and Marcus Chen. During Q1 enterprise onboarding, Project Alpha ingestion queries on the primary MySQL 8.0 cluster hit 94% CPU and 1,850 active threads. Deeply nested JSON metadata columns and dynamic EAV joins caused InnoDB buffer pool thrashing and 4.2-second p99 latency. Priya Nair presented telemetry showing 38% of API timeouts originated from schema-alter locks during custom tenant attribute writes. Team agreed to form a two-week spike evaluating MySQL read-replica partitioning versus migrating semi-structured organizational memory payloads to MongoDB.",
+    "source_type": "meeting",
+    "author": "Elena Vance",
+    "author_id": "emp-01",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-02-10T15:00:00Z",
+    "updated_date": "2025-02-10T17:30:00Z",
+    "keywords": [
+      "MySQL",
+      "InnoDB",
+      "lock contention",
+      "Project Alpha",
+      "p99 latency",
+      "MongoDB evaluation"
+    ],
+    "extracted_entities": [
+      "Elena Vance",
+      "Marcus Chen",
+      "Priya Nair",
+      "Project Alpha",
+      "MySQL 8.0",
+      "MongoDB"
+    ],
+    "related_record_ids": [
+      "REC-016",
+      "REC-031",
+      "REC-046",
+      "REC-066"
+    ],
+    "importance_score": 0.96,
+    "historical_context": "Initial triggering meeting that started the Project Alpha MySQL-to-MongoDB database architecture transition."
+  },
+  {
+    "id": "REC-002",
+    "org_id": "org-nexora",
+    "title": "Project Alpha Dual-Write & Zero-Downtime Cutover Planning Meeting",
+    "content": "Engineering sync covering shadow-write verification between MySQL and MongoDB Atlas clusters. Sofia Alvarez demonstrated the CDC consumer built on Debezium and Kafka that replays historical records with idempotent upserts. Marcus Chen required checksum parity above 99.999% for 7 consecutive days before flipping read traffic. Rollback playbook requires keeping MySQL warm in read-only standby for 14 days post-cutover.",
+    "source_type": "meeting",
+    "author": "Rachel Kim",
+    "author_id": "emp-11",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-03-14T16:00:00Z",
+    "updated_date": "2025-03-14T17:15:00Z",
+    "keywords": [
+      "dual-write",
+      "Debezium",
+      "Kafka",
+      "cutover",
+      "checksum parity",
+      "MongoDB Atlas"
+    ],
+    "extracted_entities": [
+      "Sofia Alvarez",
+      "Marcus Chen",
+      "Rachel Kim",
+      "Debezium",
+      "Kafka",
+      "MongoDB Atlas"
+    ],
+    "related_record_ids": [
+      "REC-017",
+      "REC-032",
+      "REC-066",
+      "REC-076"
+    ],
+    "importance_score": 0.91,
+    "historical_context": "Defined the safety gates and checksum verification for Project Alpha database cutover."
+  },
+  {
+    "id": "REC-003",
+    "org_id": "org-nexora",
+    "title": "Project Alpha Post-Migration Connection Pool Calibration Sync",
+    "content": "Follow-up engineering review 10 days after MongoDB cutover. Although query p99 fell from 4,200ms to 145ms, Priya Nair flagged intermittent connection pool exhaustion spikes during morning batch imports. Node.js worker pods opened unbounded connection pools up to maxPoolSize=100 across 42 pods, saturating mongos router limits. Action item assigned to Marcus Chen to enforce maxPoolSize=15 and introduce jittered retry backoff.",
+    "source_type": "meeting",
+    "author": "Priya Nair",
+    "author_id": "emp-03",
+    "department": "Backend Infrastructure",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-04-08T14:30:00Z",
+    "updated_date": "2025-04-08T15:30:00Z",
+    "keywords": [
+      "connection pool",
+      "maxPoolSize",
+      "mongos",
+      "exhaustion",
+      "Node.js",
+      "backoff"
+    ],
+    "extracted_entities": [
+      "Priya Nair",
+      "Marcus Chen",
+      "Project Alpha",
+      "MongoDB",
+      "Node.js"
+    ],
+    "related_record_ids": [
+      "REC-018",
+      "REC-056",
+      "REC-067",
+      "REC-076"
+    ],
+    "importance_score": 0.93,
+    "historical_context": "Captured the post-migration connection pooling bottleneck that later informed Project Beta."
+  },
+  {
+    "id": "REC-004",
+    "org_id": "org-nexora",
+    "title": "Cross-Team Architecture Guild: Lessons from Alpha Storage Migration",
+    "content": "Monthly architecture guild hosted by Elena Vance sharing Project Alpha metrics across Platform, Backend, and Payments teams. Key takeaways: avoid storing polymorphic tenant schemas in rigid RDBMS EAV tables; enforce explicit connection pool ceilings per microservice; instrument slow-query thresholds under 100ms before production load scales.",
+    "source_type": "meeting",
+    "author": "Elena Vance",
+    "author_id": "emp-01",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-04-29T18:00:00Z",
+    "updated_date": "2025-04-29T19:00:00Z",
+    "keywords": [
+      "architecture guild",
+      "lessons learned",
+      "EAV anti-pattern",
+      "connection pool ceilings"
+    ],
+    "extracted_entities": [
+      "Elena Vance",
+      "Project Alpha",
+      "Platform Engineering",
+      "Backend Infrastructure"
+    ],
+    "related_record_ids": [
+      "REC-001",
+      "REC-003",
+      "REC-076",
+      "REC-006"
+    ],
+    "importance_score": 0.88,
+    "historical_context": "Institutionalized Project Alpha storage lessons across departments."
+  },
+  {
+    "id": "REC-005",
+    "org_id": "org-nexora",
+    "title": "Project Beta Kickoff: Partner API Gateway Throughput Targets",
+    "content": "Project Beta kickoff defining SLA targets for external partner integrations: 12,000 req/s sustained throughput, p99 latency under 200ms, and strict per-tenant rate isolation. Noah Takahashi raised early concern about synchronous PostgreSQL writes under burst partner webhooks.",
+    "source_type": "meeting",
+    "author": "Noah Takahashi",
+    "author_id": "emp-10",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-05-12T15:00:00Z",
+    "updated_date": "2025-05-12T16:10:00Z",
+    "keywords": [
+      "Project Beta",
+      "API gateway",
+      "throughput",
+      "SLA",
+      "PostgreSQL",
+      "rate isolation"
+    ],
+    "extracted_entities": [
+      "Noah Takahashi",
+      "Priya Nair",
+      "Project Beta",
+      "PostgreSQL"
+    ],
+    "related_record_ids": [
+      "REC-020",
+      "REC-034",
+      "REC-006"
+    ],
+    "importance_score": 0.82,
+    "historical_context": "Established baseline performance targets for Project Beta partner gateway."
+  },
+  {
+    "id": "REC-006",
+    "org_id": "org-nexora",
+    "title": "Project Beta Incident Review: PostgreSQL Connection Exhaustion & Replica Lag",
+    "content": "Emergency incident review after Project Beta gateway returned HTTP 503 for 14 minutes during partner batch sync. Root cause mirrored Project Alpha earlier pool exhaustion: 60 Kubernetes API replicas opened direct unpooled PostgreSQL connections, exhausting max_connections=500 and stalling WAL replication by 47 seconds. Priya Nair referenced Project Alpha REC-056 resolution and proposed deploying PgBouncer in transaction-pooling mode.",
+    "source_type": "meeting",
+    "author": "Priya Nair",
+    "author_id": "emp-03",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-06-18T13:00:00Z",
+    "updated_date": "2025-06-18T14:45:00Z",
+    "keywords": [
+      "Project Beta",
+      "503 error",
+      "connection exhaustion",
+      "replica lag",
+      "PgBouncer",
+      "Project Alpha"
+    ],
+    "extracted_entities": [
+      "Priya Nair",
+      "Noah Takahashi",
+      "Project Beta",
+      "Project Alpha",
+      "PgBouncer",
+      "PostgreSQL"
+    ],
+    "related_record_ids": [
+      "REC-021",
+      "REC-048",
+      "REC-056",
+      "REC-059",
+      "REC-069"
+    ],
+    "importance_score": 0.95,
+    "historical_context": "Demonstrates cross-project recurrence of connection pool exhaustion previously solved in Project Alpha."
+  },
+  {
+    "id": "REC-007",
+    "org_id": "org-nexora",
+    "title": "Project Beta Cache Stampede & Circuit Breaker Design Meeting",
+    "content": "Technical review addressing secondary thundering-herd spikes when Redis TTLs expire simultaneously on partner entitlement keys. Noah Takahashi proposed single-flight request coalescing plus probabilistic early expiration, paired with Envoy circuit breakers.",
+    "source_type": "meeting",
+    "author": "Noah Takahashi",
+    "author_id": "emp-10",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-07-08T16:00:00Z",
+    "updated_date": "2025-07-08T17:00:00Z",
+    "keywords": [
+      "cache stampede",
+      "Redis",
+      "single-flight",
+      "circuit breaker",
+      "Envoy"
+    ],
+    "extracted_entities": [
+      "Noah Takahashi",
+      "Marcus Chen",
+      "Redis",
+      "Envoy",
+      "Project Beta"
+    ],
+    "related_record_ids": [
+      "REC-022",
+      "REC-036",
+      "REC-060"
+    ],
+    "importance_score": 0.84,
+    "historical_context": "Protected Project Beta downstream stores from cache expiry bursts."
+  },
+  {
+    "id": "REC-008",
+    "org_id": "org-nexora",
+    "title": "Q3 Infrastructure Capacity & Database Cost Optimization Sync",
+    "content": "Quarterly FinOps and Infra alignment chaired by Elena Vance and Marcus Chen. Consolidating Alpha read-heavy analytics onto MongoDB compressed WiredTiger storage reduced RDS licensing and IOPS spend by 34% quarter-over-quarter. Approved rolling PgBouncer standardization template across all Backend Infrastructure services.",
+    "source_type": "meeting",
+    "author": "Marcus Chen",
+    "author_id": "emp-02",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-07-29T15:30:00Z",
+    "updated_date": "2025-07-29T16:30:00Z",
+    "keywords": [
+      "WiredTiger",
+      "RDS cost",
+      "PgBouncer standardization",
+      "capacity planning"
+    ],
+    "extracted_entities": [
+      "Elena Vance",
+      "Marcus Chen",
+      "MongoDB",
+      "PgBouncer"
+    ],
+    "related_record_ids": [
+      "REC-066",
+      "REC-069",
+      "REC-077"
+    ],
+    "importance_score": 0.81,
+    "historical_context": "Validated financial impact of Project Alpha MongoDB migration and Beta pooling."
+  },
+  {
+    "id": "REC-009",
+    "org_id": "org-nexora",
+    "title": "Project Gamma Security Postmortem: Concurrent Refresh Token Failures",
+    "content": "Postmortem led by David Kowalski and Claire Dupont investigating why 11% of mobile users were unexpectedly logged out after SSO deployment. When mobile clients fired parallel API calls with an expired access token, two concurrent /auth/refresh requests raced. Refresh token rotation invalidated the family on the second call, triggering false reuse-detection lockouts.",
+    "source_type": "meeting",
+    "author": "David Kowalski",
+    "author_id": "emp-04",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-08-21T14:00:00Z",
+    "updated_date": "2025-08-21T15:30:00Z",
+    "keywords": [
+      "Project Gamma",
+      "OAuth2",
+      "refresh token",
+      "race condition",
+      "logout bug",
+      "PKCE"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "Claire Dupont",
+      "Project Gamma",
+      "OAuth2",
+      "JWT"
+    ],
+    "related_record_ids": [
+      "REC-024",
+      "REC-050",
+      "REC-061",
+      "REC-071",
+      "REC-078"
+    ],
+    "importance_score": 0.94,
+    "historical_context": "Root-cause meeting for the Project Gamma authentication logout incident."
+  },
+  {
+    "id": "REC-010",
+    "org_id": "org-nexora",
+    "title": "Project Gamma Security Audit & Key Rotation Readiness Review",
+    "content": "External SOC2 Type II pre-audit review with David Kowalski and Rachel Kim. Verified automated 30-day JWKS asymmetric RS256 key rotation, strict audience validation, and grace-window Redis lock semantics for refresh tokens. Claire Dupont completed handoff notes ahead of her planned departure.",
+    "source_type": "meeting",
+    "author": "Rachel Kim",
+    "author_id": "emp-11",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-09-25T16:00:00Z",
+    "updated_date": "2025-09-25T17:15:00Z",
+    "keywords": [
+      "SOC2",
+      "JWKS",
+      "RS256",
+      "key rotation",
+      "handoff",
+      "Claire Dupont"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "Rachel Kim",
+      "Claire Dupont",
+      "SOC2",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-025",
+      "REC-039",
+      "REC-071",
+      "REC-078"
+    ],
+    "importance_score": 0.87,
+    "historical_context": "Verified compliance readiness and captured departing engineer Claire Dupont auth knowledge."
+  },
+  {
+    "id": "REC-011",
+    "org_id": "org-nexora",
+    "title": "Project Delta Ledger Architecture & Settlement SLA Workshop",
+    "content": "Workshop between Payments & FinOps and Backend Infrastructure defining double-entry ledger invariants for Project Delta. Liam OConnor insisted on SERIALIZABLE isolation for balance transfers and immutable append-only journal rows.",
+    "source_type": "meeting",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-10-16T15:00:00Z",
+    "updated_date": "2025-10-16T16:30:00Z",
+    "keywords": [
+      "Project Delta",
+      "double-entry ledger",
+      "SERIALIZABLE",
+      "settlement",
+      "Payments"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "Hannah Brooks",
+      "Project Delta",
+      "PostgreSQL"
+    ],
+    "related_record_ids": [
+      "REC-026",
+      "REC-040",
+      "REC-072"
+    ],
+    "importance_score": 0.85,
+    "historical_context": "Set strict ACID ledger guarantees for Project Delta payment module."
+  },
+  {
+    "id": "REC-012",
+    "org_id": "org-nexora",
+    "title": "Project Delta Incident Review: Payment Webhook Retry Storm & Duplicate Invoices",
+    "content": "Critical FinOps incident meeting after a downstream tax service slowdown caused Stripe webhooks to time out at 5 seconds. Upstream retries queued 18,000 duplicate settlement events, creating 43 duplicate customer invoice entries before circuit breaking. Hannah Brooks and Liam OConnor mandated deterministic idempotency keys hashed from event_id + tenant_id stored in PostgreSQL unique constraints.",
+    "source_type": "meeting",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-11-19T14:00:00Z",
+    "updated_date": "2025-11-19T15:45:00Z",
+    "keywords": [
+      "webhook retry storm",
+      "idempotency key",
+      "duplicate invoices",
+      "Stripe",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "Hannah Brooks",
+      "Stripe",
+      "Project Delta",
+      "PostgreSQL"
+    ],
+    "related_record_ids": [
+      "REC-027",
+      "REC-053",
+      "REC-063",
+      "REC-073",
+      "REC-079"
+    ],
+    "importance_score": 0.95,
+    "historical_context": "Critical meeting documenting the Project Delta webhook idempotency failure and fix."
+  },
+  {
+    "id": "REC-013",
+    "org_id": "org-nexora",
+    "title": "Project Delta Quarterly Billing Reconciliation & Dead-Letter Queue Review",
+    "content": "Review of Project Delta BullMQ dead-letter queue metrics 60 days after idempotency deployment. Zero duplicate charges recorded across 2.4M webhook events; automated reconciliation job flagged 12 stale pending settlements due to third-party bank holidays.",
+    "source_type": "meeting",
+    "author": "Hannah Brooks",
+    "author_id": "emp-07",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2026-01-20T16:00:00Z",
+    "updated_date": "2026-01-20T17:00:00Z",
+    "keywords": [
+      "BullMQ",
+      "dead-letter queue",
+      "reconciliation",
+      "zero duplicates",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Hannah Brooks",
+      "Liam OConnor",
+      "BullMQ",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-028",
+      "REC-073",
+      "REC-079"
+    ],
+    "importance_score": 0.83,
+    "historical_context": "Confirmed long-term stability of Project Delta idempotent payment ingestion."
+  },
+  {
+    "id": "REC-014",
+    "org_id": "org-nexora",
+    "title": "Project Phoenix Kickoff: Organizational Memory & Hybrid RAG Design",
+    "content": "Kickoff led by Arjun Mehta and Elena Vance to unify scattered meetings, emails, and postmortems across Projects Alpha through Delta into an institutional knowledge platform. Team evaluated pure dense vector search vs hybrid dense + BM25 + graph expansion, noting pure vector search missed exact error codes like SQLSTATE 53300 and REC IDs.",
+    "source_type": "meeting",
+    "author": "Arjun Mehta",
+    "author_id": "emp-08",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-02-09T15:00:00Z",
+    "updated_date": "2026-02-09T16:30:00Z",
+    "keywords": [
+      "Project Phoenix",
+      "Hybrid RAG",
+      "BM25",
+      "vector search",
+      "knowledge graph"
+    ],
+    "extracted_entities": [
+      "Arjun Mehta",
+      "Elena Vance",
+      "Victor Morales",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-029",
+      "REC-043",
+      "REC-054",
+      "REC-074"
+    ],
+    "importance_score": 0.92,
+    "historical_context": "Origin meeting establishing Project Phoenix hybrid RAG and knowledge graph architecture."
+  },
+  {
+    "id": "REC-015",
+    "org_id": "org-nexora",
+    "title": "Project Phoenix HNSW Latency Tuning & Citation Grounding Review",
+    "content": "Performance review with Arjun Mehta and Victor Morales addressing 900ms tail latency on large tenant vector scans and occasional ungrounded LLM extrapolations. Decided to enforce efSearch=64 HNSW tuning, reciprocal rank fusion (RRF), and strict minimum similarity threshold gating so the AI assistant declines when evidence is absent.",
+    "source_type": "meeting",
+    "author": "Arjun Mehta",
+    "author_id": "emp-08",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-05-14T15:30:00Z",
+    "updated_date": "2026-05-14T16:45:00Z",
+    "keywords": [
+      "HNSW",
+      "efSearch",
+      "reciprocal rank fusion",
+      "citation grounding",
+      "Project Phoenix"
+    ],
+    "extracted_entities": [
+      "Arjun Mehta",
+      "Victor Morales",
+      "HNSW",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-030",
+      "REC-055",
+      "REC-065",
+      "REC-075",
+      "REC-080"
+    ],
+    "importance_score": 0.9,
+    "historical_context": "Defined accuracy and latency guardrails for Project Phoenix AI assistant."
+  },
+  {
+    "id": "REC-016",
+    "org_id": "org-nexora",
+    "title": "Re: [URGENT] Project Alpha MySQL Deadlocks & Customer Dashboard Timeouts",
+    "content": "From: Priya Nair <priya.nair@nexora.io> To: Elena Vance, Marcus Chen. Subject: Re: Project Alpha MySQL Deadlocks. Following this morning's architecture review, three enterprise tenants reported 504 Gateway Timeouts on workspace activity feeds. Slow query logs show 11-second full scans on `record_attributes_eav` during concurrent schema tagging. Adding composite indexes only gained 8% relief because dynamic fields vary per customer. We cannot keep patching MySQL schemas at runtime.",
+    "source_type": "email",
+    "author": "Priya Nair",
+    "author_id": "emp-03",
+    "department": "Backend Infrastructure",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-02-11T09:15:00Z",
+    "updated_date": "2025-02-11T09:15:00Z",
+    "keywords": [
+      "504 timeout",
+      "MySQL deadlocks",
+      "EAV scan",
+      "enterprise tenants",
+      "Project Alpha"
+    ],
+    "extracted_entities": [
+      "Priya Nair",
+      "Elena Vance",
+      "Marcus Chen",
+      "MySQL",
+      "Project Alpha"
+    ],
+    "related_record_ids": [
+      "REC-001",
+      "REC-046",
+      "REC-056"
+    ],
+    "importance_score": 0.92,
+    "historical_context": "Production escalation email providing empirical slow-query evidence for migrating off MySQL."
+  },
+  {
+    "id": "REC-017",
+    "org_id": "org-nexora",
+    "title": "Approval & Cutover Checklist: Project Alpha MySQL to MongoDB Migration",
+    "content": "From: Marcus Chen <marcus.chen@nexora.io> To: Platform Engineering, SRE. Subject: Approval & Cutover Checklist. Benchmarks from the 14-day shadow-write confirm MongoDB Atlas M60 cluster handles 4x write burst at 19ms p95 versus 1,920ms on MySQL. Elena Vance signed off on ADR-001. Cutover window scheduled for Sunday 02:00 UTC with Debezium reverse-sync active for 72 hours.",
+    "source_type": "email",
+    "author": "Marcus Chen",
+    "author_id": "emp-02",
+    "department": "Backend Infrastructure",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-03-26T18:20:00Z",
+    "updated_date": "2025-03-26T18:20:00Z",
+    "keywords": [
+      "cutover approval",
+      "MongoDB Atlas M60",
+      "p95 19ms",
+      "ADR-001",
+      "Debezium"
+    ],
+    "extracted_entities": [
+      "Marcus Chen",
+      "Elena Vance",
+      "MongoDB Atlas",
+      "Debezium",
+      "Project Alpha"
+    ],
+    "related_record_ids": [
+      "REC-002",
+      "REC-066",
+      "REC-076"
+    ],
+    "importance_score": 0.9,
+    "historical_context": "Official implementation email authorizing the Project Alpha production cutover."
+  },
+  {
+    "id": "REC-018",
+    "org_id": "org-nexora",
+    "title": "Post-Cutover Pool Saturation Alert & Hotfix Deployed on Alpha Workers",
+    "content": "From: Sofia Alvarez <sofia.alvarez@nexora.io> To: Marcus Chen, Priya Nair. Subject: Alpha Worker Pool Hotfix. Deployed v2.14.3 capping Node.js MongoClient `maxPoolSize: 15`, `minPoolSize: 3`, and `maxIdleTimeMS: 30000`. Total cluster connections dropped immediately from 3,900 to 610 with zero queued socket timeouts during the 08:00 UTC import wave.",
+    "source_type": "email",
+    "author": "Sofia Alvarez",
+    "author_id": "emp-05",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-04-09T11:40:00Z",
+    "updated_date": "2025-04-09T11:40:00Z",
+    "keywords": [
+      "maxPoolSize",
+      "MongoClient",
+      "hotfix",
+      "socket timeout",
+      "cluster connections"
+    ],
+    "extracted_entities": [
+      "Sofia Alvarez",
+      "Marcus Chen",
+      "Priya Nair",
+      "MongoClient",
+      "Project Alpha"
+    ],
+    "related_record_ids": [
+      "REC-003",
+      "REC-056",
+      "REC-067",
+      "REC-076"
+    ],
+    "importance_score": 0.89,
+    "historical_context": "Email confirming implementation and immediate metric recovery of connection pooling fix."
+  },
+  {
+    "id": "REC-019",
+    "org_id": "org-nexora",
+    "title": "Onboarding Brief Request for New Platform Hires Joining Project Alpha",
+    "content": "From: Rachel Kim <rachel.kim@nexora.io> To: Elena Vance, Sofia Alvarez. Subject: Alpha Onboarding Docs. New engineers keep asking why Project Alpha stores relational billing IDs in Postgres while workspace records live in MongoDB. Let us ensure our final Project Alpha report clearly links ADR-001 and the pooling postmortem so newcomers do not re-propose MySQL.",
+    "source_type": "email",
+    "author": "Rachel Kim",
+    "author_id": "emp-11",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-05-02T10:05:00Z",
+    "updated_date": "2025-05-02T10:05:00Z",
+    "keywords": [
+      "onboarding",
+      "Project Alpha",
+      "polyglot persistence",
+      "ADR-001",
+      "knowledge retention"
+    ],
+    "extracted_entities": [
+      "Rachel Kim",
+      "Elena Vance",
+      "Sofia Alvarez",
+      "Project Alpha",
+      "MongoDB"
+    ],
+    "related_record_ids": [
+      "REC-033",
+      "REC-066",
+      "REC-076"
+    ],
+    "importance_score": 0.84,
+    "historical_context": "Highlights recurring onboarding confusion around Project Alpha hybrid database choices."
+  },
+  {
+    "id": "REC-020",
+    "org_id": "org-nexora",
+    "title": "Re: Partner Burst Load Testing Results for Project Beta Gateway",
+    "content": "From: Noah Takahashi <noah.takahashi@nexora.io> To: Priya Nair, Marcus Chen. Subject: Beta Load Test Warning. At 9,500 req/s synthetic burst, PostgreSQL connection acquisition latency jumped from 2ms to 310ms. Recommend adding PgBouncer before GA launch rather than scaling RDS instance size.",
+    "source_type": "email",
+    "author": "Noah Takahashi",
+    "author_id": "emp-10",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-05-27T17:10:00Z",
+    "updated_date": "2025-05-27T17:10:00Z",
+    "keywords": [
+      "load test",
+      "Project Beta",
+      "PostgreSQL",
+      "PgBouncer",
+      "connection acquisition"
+    ],
+    "extracted_entities": [
+      "Noah Takahashi",
+      "Priya Nair",
+      "Marcus Chen",
+      "PostgreSQL",
+      "PgBouncer"
+    ],
+    "related_record_ids": [
+      "REC-005",
+      "REC-006",
+      "REC-059"
+    ],
+    "importance_score": 0.86,
+    "historical_context": "Early warning email predicting the Project Beta connection exhaustion incident."
+  },
+  {
+    "id": "REC-021",
+    "org_id": "org-nexora",
+    "title": "INC-2025-0618 Resolution Notice: Project Beta PgBouncer Rollout Complete",
+    "content": "From: Priya Nair <priya.nair@nexora.io> To: Engineering All. Subject: INC-2025-0618 Resolved. Following the 14-minute API 503 outage, we deployed PgBouncer sidecars in transaction-pooling mode across all 60 Beta pods, mirroring the bounded pooling pattern proven in Project Alpha (REC-056). Active Postgres backend connections dropped from 498 to 44 under peak 12k req/s load, and replica lag returned to <15ms.",
+    "source_type": "email",
+    "author": "Priya Nair",
+    "author_id": "emp-03",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-06-19T16:45:00Z",
+    "updated_date": "2025-06-19T16:45:00Z",
+    "keywords": [
+      "INC-2025-0618",
+      "PgBouncer",
+      "transaction pooling",
+      "Project Beta",
+      "Project Alpha"
+    ],
+    "extracted_entities": [
+      "Priya Nair",
+      "Project Beta",
+      "Project Alpha",
+      "PgBouncer",
+      "PostgreSQL"
+    ],
+    "related_record_ids": [
+      "REC-006",
+      "REC-056",
+      "REC-059",
+      "REC-069",
+      "REC-077"
+    ],
+    "importance_score": 0.94,
+    "historical_context": "Explicitly cites Project Alpha connection pooling fix as the blueprint for resolving Project Beta."
+  },
+  {
+    "id": "REC-022",
+    "org_id": "org-nexora",
+    "title": "Cache Stampede Mitigation Benchmarks for Partner Entitlements",
+    "content": "From: Noah Takahashi <noah.takahashi@nexora.io> To: Backend Infrastructure. Subject: Redis Single-Flight Results. Enabling single-flight request coalescing cut origin Postgres read QPS during cache expiry waves by 91%.",
+    "source_type": "email",
+    "author": "Noah Takahashi",
+    "author_id": "emp-10",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-07-11T14:00:00Z",
+    "updated_date": "2025-07-11T14:00:00Z",
+    "keywords": [
+      "single-flight",
+      "Redis",
+      "cache stampede",
+      "QPS reduction"
+    ],
+    "extracted_entities": [
+      "Noah Takahashi",
+      "Redis",
+      "PostgreSQL",
+      "Project Beta"
+    ],
+    "related_record_ids": [
+      "REC-007",
+      "REC-060"
+    ],
+    "importance_score": 0.79,
+    "historical_context": "Confirms cache stampede mitigation metrics in Project Beta."
+  },
+  {
+    "id": "REC-023",
+    "org_id": "org-nexora",
+    "title": "Re: Cross-Project Pooling Standard Adopted in Service Template v4",
+    "content": "From: Marcus Chen <marcus.chen@nexora.io> To: Platform Engineering, Backend Infrastructure. Subject: Service Template v4. Both MongoClient maxPoolSize limits (Alpha) and PgBouncer transaction pooling (Beta) are now baked into our Terraform & Helm service templates so future projects never ship unbounded pools.",
+    "source_type": "email",
+    "author": "Marcus Chen",
+    "author_id": "emp-02",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-08-01T09:50:00Z",
+    "updated_date": "2025-08-01T09:50:00Z",
+    "keywords": [
+      "Terraform",
+      "Helm",
+      "service template",
+      "connection pooling standard"
+    ],
+    "extracted_entities": [
+      "Marcus Chen",
+      "Terraform",
+      "Helm",
+      "Project Alpha",
+      "Project Beta"
+    ],
+    "related_record_ids": [
+      "REC-056",
+      "REC-059",
+      "REC-077"
+    ],
+    "importance_score": 0.87,
+    "historical_context": "Codified cross-project pooling learnings into reusable infrastructure templates."
+  },
+  {
+    "id": "REC-024",
+    "org_id": "org-nexora",
+    "title": "Customer Support Escalation: Mobile App Unexpected Sign-Outs After SSO Update",
+    "content": "From: Claire Dupont <claire.dupont@nexora.io> To: David Kowalski, Mobile Leads. Subject: Mobile Sign-Out Spike. Support tickets surged 4x since Tuesday's OAuth2 refresh rotation release. Telemetry shows iOS/Android clients launching 3 concurrent widget fetches upon foregrounding, causing race conditions on single-use refresh tokens.",
+    "source_type": "email",
+    "author": "Claire Dupont",
+    "author_id": "emp-09",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-08-19T11:20:00Z",
+    "updated_date": "2025-08-19T11:20:00Z",
+    "keywords": [
+      "mobile sign-out",
+      "OAuth2",
+      "refresh token race",
+      "iOS",
+      "Android",
+      "Project Gamma"
+    ],
+    "extracted_entities": [
+      "Claire Dupont",
+      "David Kowalski",
+      "OAuth2",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-009",
+      "REC-050",
+      "REC-061"
+    ],
+    "importance_score": 0.91,
+    "historical_context": "Escalation email identifying the mobile concurrency trigger behind the auth failure."
+  },
+  {
+    "id": "REC-025",
+    "org_id": "org-nexora",
+    "title": "Knowledge Handoff Summary: OIDC Token Store & Redis Grace Lock Internals",
+    "content": "From: Claire Dupont <claire.dupont@nexora.io> To: David Kowalski, Security & Identity. Subject: Departure Handoff — Gamma Auth. Before my last day Friday, I documented the Redis Lua 15-second grace-window lock for concurrent refresh tokens and why strict immediate revocation breaks mobile foregrounding. Please keep REC-050 and ADR-006 pinned for new hires.",
+    "source_type": "email",
+    "author": "Claire Dupont",
+    "author_id": "emp-09",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-09-29T17:00:00Z",
+    "updated_date": "2025-09-29T17:00:00Z",
+    "keywords": [
+      "offboarding",
+      "knowledge preservation",
+      "Redis Lua",
+      "grace window",
+      "Project Gamma"
+    ],
+    "extracted_entities": [
+      "Claire Dupont",
+      "David Kowalski",
+      "Redis",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-010",
+      "REC-039",
+      "REC-061",
+      "REC-071",
+      "REC-078"
+    ],
+    "importance_score": 0.93,
+    "historical_context": "Critical institutional preservation email from departing engineer Claire Dupont."
+  },
+  {
+    "id": "REC-026",
+    "org_id": "org-nexora",
+    "title": "Project Delta Ledger Isolation Benchmarks: SERIALIZABLE vs Advisory Locks",
+    "content": "From: Liam OConnor <liam.oconnor@nexora.io> To: Hannah Brooks, Marcus Chen. Subject: Ledger Isolation Tests. Under 800 concurrent transfers, pure SERIALIZABLE threw 6.4% serialization retry failures; switching hot merchant rows to PostgreSQL `pg_advisory_xact_lock` with READ COMMITTED reduced retries to 0.08% with identical balance invariants.",
+    "source_type": "email",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-10-24T15:10:00Z",
+    "updated_date": "2025-10-24T15:10:00Z",
+    "keywords": [
+      "pg_advisory_xact_lock",
+      "SERIALIZABLE",
+      "ledger concurrency",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "Hannah Brooks",
+      "Marcus Chen",
+      "PostgreSQL",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-011",
+      "REC-052",
+      "REC-072"
+    ],
+    "importance_score": 0.85,
+    "historical_context": "Informed Project Delta concurrency locking strategy for payment balances."
+  },
+  {
+    "id": "REC-027",
+    "org_id": "org-nexora",
+    "title": "URGENT: Duplicate Settlement Entries Detected During Stripe Tax Timeout",
+    "content": "From: Hannah Brooks <hannah.brooks@nexora.io> To: Liam OConnor, Elena Vance. Subject: Duplicate Settlement Entries. 43 enterprise customers received duplicate settlement credit webhooks between 03:12 and 03:28 UTC. We paused the webhook worker and are issuing compensating credit memos. Root cause: webhook receiver acked after downstream tax call instead of persisting idempotency key first.",
+    "source_type": "email",
+    "author": "Hannah Brooks",
+    "author_id": "emp-07",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-11-18T06:40:00Z",
+    "updated_date": "2025-11-18T06:40:00Z",
+    "keywords": [
+      "duplicate settlement",
+      "Stripe webhook",
+      "idempotency",
+      "Project Delta",
+      "incident"
+    ],
+    "extracted_entities": [
+      "Hannah Brooks",
+      "Liam OConnor",
+      "Elena Vance",
+      "Stripe",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-012",
+      "REC-053",
+      "REC-063",
+      "REC-073"
+    ],
+    "importance_score": 0.94,
+    "historical_context": "Real-time incident alert email detailing the Project Delta duplicate webhook bug."
+  },
+  {
+    "id": "REC-028",
+    "org_id": "org-nexora",
+    "title": "Re: Payment Module Idempotency & Reconciliation Sign-Off",
+    "content": "From: Liam OConnor <liam.oconnor@nexora.io> To: Finance Ops, Elena Vance. Subject: Payment Idempotency Verified. Chaos testing simulated 5x duplicate webhook delivery bursts and 8-second downstream latency; PostgreSQL unique `(provider, event_id)` constraint + BullMQ async worker handled 100% cleanly with zero double-postings.",
+    "source_type": "email",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-12-09T14:30:00Z",
+    "updated_date": "2025-12-09T14:30:00Z",
+    "keywords": [
+      "chaos testing",
+      "idempotency",
+      "BullMQ",
+      "PostgreSQL constraint",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "Elena Vance",
+      "BullMQ",
+      "PostgreSQL",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-013",
+      "REC-063",
+      "REC-073",
+      "REC-079"
+    ],
+    "importance_score": 0.88,
+    "historical_context": "Confirmed resolution of Project Delta payment module webhook reliability."
+  },
+  {
+    "id": "REC-029",
+    "org_id": "org-nexora",
+    "title": "Project Phoenix Evaluation: Why Pure Vector Search Missed Incident IDs",
+    "content": "From: Victor Morales <victor.morales@nexora.io> To: Arjun Mehta. Subject: Evaluation Harness Findings. On our 120-question organizational benchmark, pure cosine vector retrieval scored 71% Recall@5 because exact identifiers (ADR-001, SQLSTATE 53300, INC-2025-0618) were diluted in dense embeddings. Adding BM25 lexical scoring with Reciprocal Rank Fusion lifted Recall@5 to 94%.",
+    "source_type": "email",
+    "author": "Victor Morales",
+    "author_id": "emp-12",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-03-04T16:15:00Z",
+    "updated_date": "2026-03-04T16:15:00Z",
+    "keywords": [
+      "Recall@5",
+      "BM25",
+      "Reciprocal Rank Fusion",
+      "hybrid search",
+      "Project Phoenix"
+    ],
+    "extracted_entities": [
+      "Victor Morales",
+      "Arjun Mehta",
+      "BM25",
+      "RRF",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-014",
+      "REC-054",
+      "REC-074"
+    ],
+    "importance_score": 0.9,
+    "historical_context": "Empirical benchmark justifying hybrid semantic + keyword retrieval in Project Phoenix."
+  },
+  {
+    "id": "REC-030",
+    "org_id": "org-nexora",
+    "title": "Project Phoenix Production Readiness: Citation Verification & Latency SLA",
+    "content": "From: Arjun Mehta <arjun.mehta@nexora.io> To: Elena Vance, Engineering Leads. Subject: Phoenix GA Metrics. Median end-to-end RAG latency is now 162ms for retrieval + 1.4s for grounded synthesis. Hallucination rate on unanswerable probe questions dropped from 14% to 0% after adding our cosine similarity abstention gate.",
+    "source_type": "email",
+    "author": "Arjun Mehta",
+    "author_id": "emp-08",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-05-22T12:00:00Z",
+    "updated_date": "2026-05-22T12:00:00Z",
+    "keywords": [
+      "RAG latency",
+      "hallucination rate",
+      "abstention gate",
+      "Project Phoenix"
+    ],
+    "extracted_entities": [
+      "Arjun Mehta",
+      "Elena Vance",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-015",
+      "REC-065",
+      "REC-075",
+      "REC-080"
+    ],
+    "importance_score": 0.89,
+    "historical_context": "Validated citation accuracy and abstention behavior for Project Phoenix."
+  },
+  {
+    "id": "REC-031",
+    "org_id": "org-nexora",
+    "title": "RFC-014: Project Alpha Storage Engine Evaluation (MySQL vs MongoDB)",
+    "content": "Technical specification comparing MySQL 8.0 JSON/EAV indexing against MongoDB 7.0 document collections for Project Alpha organizational records. Benchmarks across 5M synthetic documents showed MongoDB compound wildcard indexes reduced write amplification by 68% and eliminated zero-downtime `ALTER TABLE` schema stalls for custom tenant metadata fields. Relational billing references remain normalized in PostgreSQL.",
+    "source_type": "document",
+    "author": "Marcus Chen",
+    "author_id": "emp-02",
+    "department": "Backend Infrastructure",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-02-20T10:00:00Z",
+    "updated_date": "2025-02-24T14:00:00Z",
+    "keywords": [
+      "RFC-014",
+      "MySQL vs MongoDB",
+      "wildcard index",
+      "write amplification",
+      "Project Alpha"
+    ],
+    "extracted_entities": [
+      "Marcus Chen",
+      "MySQL 8.0",
+      "MongoDB 7.0",
+      "Project Alpha"
+    ],
+    "related_record_ids": [
+      "REC-001",
+      "REC-046",
+      "REC-066"
+    ],
+    "importance_score": 0.95,
+    "historical_context": "Formal architecture RFC quantifying why MongoDB outperformed MySQL for Project Alpha."
+  },
+  {
+    "id": "REC-032",
+    "org_id": "org-nexora",
+    "title": "Project Alpha MongoDB Schema & Compound Index Specification",
+    "content": "Production schema specification for `knowledge_records` and `activity_events` collections in MongoDB Atlas. Defines shard key `{ org_id: 1, project_id: 1 }`, TTL archival indexes, and compound covering indexes `{ org_id: 1, source_type: 1, created_date: -1 }` to ensure multi-tenant isolation and sub-25ms query execution.",
+    "source_type": "document",
+    "author": "Sofia Alvarez",
+    "author_id": "emp-05",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-03-08T11:30:00Z",
+    "updated_date": "2025-03-19T16:00:00Z",
+    "keywords": [
+      "shard key",
+      "compound index",
+      "multi-tenant isolation",
+      "MongoDB schema"
+    ],
+    "extracted_entities": [
+      "Sofia Alvarez",
+      "MongoDB Atlas",
+      "Project Alpha"
+    ],
+    "related_record_ids": [
+      "REC-002",
+      "REC-066",
+      "REC-076"
+    ],
+    "importance_score": 0.88,
+    "historical_context": "Canonical schema design implemented during Project Alpha migration."
+  },
+  {
+    "id": "REC-033",
+    "org_id": "org-nexora",
+    "title": "Project Alpha Onboarding Guide for New Platform Engineers",
+    "content": "Comprehensive onboarding handbook summarizing Project Alpha history: (1) Why dynamic tenant records moved from MySQL to MongoDB in Q1 2025 (ADR-001); (2) Why `maxPoolSize=15` is strictly enforced on Node.js workers; (3) How Kafka CDC keeps legacy reporting views synchronized; (4) Common pitfalls when modifying shard keys.",
+    "source_type": "document",
+    "author": "Rachel Kim",
+    "author_id": "emp-11",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-05-06T09:00:00Z",
+    "updated_date": "2025-05-06T09:00:00Z",
+    "keywords": [
+      "onboarding guide",
+      "Project Alpha",
+      "ADR-001",
+      "maxPoolSize",
+      "Kafka CDC"
+    ],
+    "extracted_entities": [
+      "Rachel Kim",
+      "Project Alpha",
+      "MySQL",
+      "MongoDB",
+      "Kafka"
+    ],
+    "related_record_ids": [
+      "REC-019",
+      "REC-066",
+      "REC-067",
+      "REC-076"
+    ],
+    "importance_score": 0.92,
+    "historical_context": "Primary institutional onboarding reference for engineers joining Project Alpha."
+  },
+  {
+    "id": "REC-034",
+    "org_id": "org-nexora",
+    "title": "Project Beta API Gateway Architecture & Rate Limiting Blueprint",
+    "content": "Architecture blueprint for Project Beta Partner Gateway built on Envoy Proxy and Go workers. Implements token-bucket per-tenant rate limiting in Redis, structured gRPC backend routing, and strict circuit breaking at 50% 5xx threshold over 10-second sliding windows.",
+    "source_type": "document",
+    "author": "Noah Takahashi",
+    "author_id": "emp-10",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-05-19T14:00:00Z",
+    "updated_date": "2025-05-19T14:00:00Z",
+    "keywords": [
+      "Envoy",
+      "token bucket",
+      "rate limiting",
+      "gRPC",
+      "Project Beta"
+    ],
+    "extracted_entities": [
+      "Noah Takahashi",
+      "Envoy",
+      "Redis",
+      "Project Beta"
+    ],
+    "related_record_ids": [
+      "REC-005",
+      "REC-035"
+    ],
+    "importance_score": 0.83,
+    "historical_context": "Foundational technical blueprint for Project Beta API gateway."
+  },
+  {
+    "id": "REC-035",
+    "org_id": "org-nexora",
+    "title": "Runbook: PgBouncer Transaction Pooling & Postgres Replica Failover",
+    "content": "Operational runbook authored after INC-2025-0618. Covers PgBouncer `pool_mode = transaction`, `default_pool_size = 25`, `max_client_conn = 2000`, disabling prepared statement caching conflict (`max_prepared_statements = 0` or protocol-level), and Prometheus alerts when `pgbouncer_pools_cl_waiting > 10`.",
+    "source_type": "document",
+    "author": "Priya Nair",
+    "author_id": "emp-03",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-06-24T13:00:00Z",
+    "updated_date": "2025-06-24T13:00:00Z",
+    "keywords": [
+      "PgBouncer runbook",
+      "transaction pooling",
+      "Prometheus alerts",
+      "Project Beta"
+    ],
+    "extracted_entities": [
+      "Priya Nair",
+      "PgBouncer",
+      "PostgreSQL",
+      "Prometheus",
+      "Project Beta"
+    ],
+    "related_record_ids": [
+      "REC-006",
+      "REC-021",
+      "REC-059",
+      "REC-069"
+    ],
+    "importance_score": 0.91,
+    "historical_context": "Reusable operational playbook preventing connection exhaustion across Postgres services."
+  },
+  {
+    "id": "REC-036",
+    "org_id": "org-nexora",
+    "title": "Caching Patterns Standard: Single-Flight & Jittered TTL Guidelines",
+    "content": "Engineering standard documenting request coalescing (`singleflight`) and +/-20% randomized TTL jitter for high-cardinality entitlement caches in Redis. Prevents synchronized cache stampedes across all Nexora backend services.",
+    "source_type": "document",
+    "author": "Noah Takahashi",
+    "author_id": "emp-10",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-07-15T10:30:00Z",
+    "updated_date": "2025-07-15T10:30:00Z",
+    "keywords": [
+      "caching standard",
+      "single-flight",
+      "jittered TTL",
+      "Redis"
+    ],
+    "extracted_entities": [
+      "Noah Takahashi",
+      "Redis",
+      "Project Beta"
+    ],
+    "related_record_ids": [
+      "REC-007",
+      "REC-022",
+      "REC-060"
+    ],
+    "importance_score": 0.82,
+    "historical_context": "Standardized anti-stampede caching pattern created during Project Beta."
+  },
+  {
+    "id": "REC-037",
+    "org_id": "org-nexora",
+    "title": "Project Gamma OAuth2 PKCE & Token Lifecycle Specification",
+    "content": "Security architecture spec for Project Gamma identity provider. Defines short-lived 10-minute RS256 access tokens, opaque 14-day refresh tokens bound to device fingerprint, and PKCE S256 mandatory verification for SPA and mobile clients.",
+    "source_type": "document",
+    "author": "David Kowalski",
+    "author_id": "emp-04",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-07-28T11:00:00Z",
+    "updated_date": "2025-08-29T15:00:00Z",
+    "keywords": [
+      "OAuth2",
+      "PKCE",
+      "RS256",
+      "refresh token",
+      "Project Gamma"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "OAuth2",
+      "PKCE",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-009",
+      "REC-038",
+      "REC-070"
+    ],
+    "importance_score": 0.89,
+    "historical_context": "Core identity specification for Project Gamma zero-trust authentication."
+  },
+  {
+    "id": "REC-038",
+    "org_id": "org-nexora",
+    "title": "Grace-Window Refresh Token Rotation Protocol (Redis Atomic Lock)",
+    "content": "Implementation spec detailing how Project Gamma solves concurrent mobile refresh races: when token T1 is rotated to T2, Redis retains T1 -> T2 mapping for a 15-second atomic grace window under a distributed lock (`SET NX PX 3000`). Concurrent legitimate requests receive T2 without revoking the token family; reuse after 15 seconds revokes the entire session tree.",
+    "source_type": "document",
+    "author": "Claire Dupont",
+    "author_id": "emp-09",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-08-27T14:20:00Z",
+    "updated_date": "2025-08-27T14:20:00Z",
+    "keywords": [
+      "grace window",
+      "refresh token rotation",
+      "Redis lock",
+      "session revocation"
+    ],
+    "extracted_entities": [
+      "Claire Dupont",
+      "Redis",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-009",
+      "REC-050",
+      "REC-061",
+      "REC-071"
+    ],
+    "importance_score": 0.93,
+    "historical_context": "Documented the exact algorithmic solution to the mobile auth failure."
+  },
+  {
+    "id": "REC-039",
+    "org_id": "org-nexora",
+    "title": "Security & Identity Institutional Continuity & Onboarding Manual",
+    "content": "Preservation dossier compiled during Claire Dupont offboarding and reviewed by David Kowalski. Summarizes all JWT signing key rotation procedures, SAML IdP clock-skew tolerances (+/-120s), and the Redis grace-window refresh protocol.",
+    "source_type": "document",
+    "author": "David Kowalski",
+    "author_id": "emp-04",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-09-30T15:00:00Z",
+    "updated_date": "2025-09-30T15:00:00Z",
+    "keywords": [
+      "continuity manual",
+      "onboarding",
+      "SAML",
+      "JWT rotation",
+      "Claire Dupont"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "Claire Dupont",
+      "JWT",
+      "SAML",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-010",
+      "REC-025",
+      "REC-078"
+    ],
+    "importance_score": 0.9,
+    "historical_context": "Prevents loss of identity domain expertise after key engineer departure."
+  },
+  {
+    "id": "REC-040",
+    "org_id": "org-nexora",
+    "title": "Project Delta Double-Entry Ledger Schema & Invariant Specification",
+    "content": "Database specification for Project Delta financial ledger tables (`accounts`, `journal_entries`, `postings`). Enforces zero-sum debit/credit balanced batches via database trigger verification and integer minor-unit arithmetic (`BIGINT` cents) to avoid floating-point rounding drift.",
+    "source_type": "document",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-10-20T12:00:00Z",
+    "updated_date": "2025-10-20T12:00:00Z",
+    "keywords": [
+      "double-entry ledger",
+      "BIGINT cents",
+      "financial invariants",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "PostgreSQL",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-011",
+      "REC-026",
+      "REC-072"
+    ],
+    "importance_score": 0.87,
+    "historical_context": "Foundational financial data model for Project Delta."
+  },
+  {
+    "id": "REC-041",
+    "org_id": "org-nexora",
+    "title": "Webhook Ingestion Idempotency & Outbox Pattern Guide",
+    "content": "Design guide established after the November 2025 Stripe retry storm. Mandates immediate persistence of `(provider, external_event_id)` into `webhook_inbox` with `ON CONFLICT DO NOTHING` before returning HTTP 202, followed by asynchronous BullMQ worker processing with exponential backoff.",
+    "source_type": "document",
+    "author": "Hannah Brooks",
+    "author_id": "emp-07",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-11-26T16:00:00Z",
+    "updated_date": "2025-11-26T16:00:00Z",
+    "keywords": [
+      "outbox pattern",
+      "idempotency",
+      "webhook_inbox",
+      "ON CONFLICT",
+      "BullMQ"
+    ],
+    "extracted_entities": [
+      "Hannah Brooks",
+      "BullMQ",
+      "PostgreSQL",
+      "Stripe",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-012",
+      "REC-053",
+      "REC-063",
+      "REC-073"
+    ],
+    "importance_score": 0.92,
+    "historical_context": "Reusable event-ingestion pattern that eliminated duplicate payment processing."
+  },
+  {
+    "id": "REC-042",
+    "org_id": "org-nexora",
+    "title": "FinOps Automated Daily Reconciliation & Anomaly Alerting Playbook",
+    "content": "Operational guide for reconciling Stripe settlement payouts against internal `journal_entries` every night at 01:00 UTC. Defines tolerance thresholds, automated Slack/PagerDuty escalation for orphan transactions, and compensating journal entry workflows.",
+    "source_type": "document",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2026-01-12T10:00:00Z",
+    "updated_date": "2026-01-12T10:00:00Z",
+    "keywords": [
+      "reconciliation playbook",
+      "Stripe payouts",
+      "FinOps",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "Stripe",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-013",
+      "REC-079"
+    ],
+    "importance_score": 0.81,
+    "historical_context": "Operationalized automated financial integrity checks."
+  },
+  {
+    "id": "REC-043",
+    "org_id": "org-nexora",
+    "title": "Project Phoenix Hybrid RAG & Knowledge Graph Architecture Spec",
+    "content": "System architecture document describing Project Phoenix ingestion and retrieval stack: document extraction -> overlapping semantic chunking -> entity/relationship extraction -> vector embedding generation -> hybrid retrieval (dense cosine + BM25 RRF) -> 1-hop knowledge graph expansion -> grounded LLM synthesis with mandatory source citations.",
+    "source_type": "document",
+    "author": "Arjun Mehta",
+    "author_id": "emp-08",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-02-18T11:00:00Z",
+    "updated_date": "2026-02-18T11:00:00Z",
+    "keywords": [
+      "Hybrid RAG",
+      "chunking",
+      "knowledge graph",
+      "RRF",
+      "source citations"
+    ],
+    "extracted_entities": [
+      "Arjun Mehta",
+      "BM25",
+      "RRF",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-014",
+      "REC-029",
+      "REC-054",
+      "REC-074"
+    ],
+    "importance_score": 0.94,
+    "historical_context": "Master technical architecture for Project Phoenix organizational memory engine."
+  },
+  {
+    "id": "REC-044",
+    "org_id": "org-nexora",
+    "title": "Semantic Chunking & Metadata Preservation Guidelines",
+    "content": "Data engineering guidelines for splitting long PDFs, meeting transcripts, and RFCs into 400-token chunks with 60-token overlap while inheriting parent author, project, department, and timestamp headers to prevent context loss during retrieval.",
+    "source_type": "document",
+    "author": "Victor Morales",
+    "author_id": "emp-12",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-03-19T14:30:00Z",
+    "updated_date": "2026-03-19T14:30:00Z",
+    "keywords": [
+      "semantic chunking",
+      "metadata inheritance",
+      "PDF ingestion",
+      "Project Phoenix"
+    ],
+    "extracted_entities": [
+      "Victor Morales",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-043",
+      "REC-055"
+    ],
+    "importance_score": 0.83,
+    "historical_context": "Improved retrieval precision on multi-page engineering documents."
+  },
+  {
+    "id": "REC-045",
+    "org_id": "org-nexora",
+    "title": "Enterprise Data Isolation & Citation Audit Compliance Standard",
+    "content": "Governance specification verifying strict `org_id` tenant boundary enforcement across SQL queries, vector indexes, and graph traversals in Project Phoenix, ensuring one organization cannot retrieve or infer another organization's historical records.",
+    "source_type": "document",
+    "author": "David Kowalski",
+    "author_id": "emp-04",
+    "department": "Security & Identity",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-04-11T15:00:00Z",
+    "updated_date": "2026-04-11T15:00:00Z",
+    "keywords": [
+      "tenant isolation",
+      "org_id boundary",
+      "RBAC",
+      "compliance",
+      "Project Phoenix"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-043",
+      "REC-075",
+      "REC-080"
+    ],
+    "importance_score": 0.89,
+    "historical_context": "Enforced multi-tenant security boundaries across AI retrieval."
+  },
+  {
+    "id": "REC-046",
+    "org_id": "org-nexora",
+    "title": "Tech Thread: Why Sharding MySQL Won't Fix Project Alpha EAV Bottleneck",
+    "content": "Architecture discussion between Marcus Chen, Sofia Alvarez, and Priya Nair evaluating Vitess/MySQL sharding versus MongoDB. Marcus proved that Vitess cross-shard joins on dynamic tenant metadata attributes still amplified tail latency 6x and required complex online DDL migrations (`gh-ost`). Sofia argued MongoDB native nested documents and flexible indexing map 1:1 to organizational memory records.",
+    "source_type": "discussion",
+    "author": "Marcus Chen",
+    "author_id": "emp-02",
+    "department": "Backend Infrastructure",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-02-14T16:40:00Z",
+    "updated_date": "2025-02-15T10:15:00Z",
+    "keywords": [
+      "Vitess",
+      "gh-ost",
+      "MySQL sharding",
+      "MongoDB",
+      "cross-shard joins"
+    ],
+    "extracted_entities": [
+      "Marcus Chen",
+      "Sofia Alvarez",
+      "Priya Nair",
+      "MySQL",
+      "Vitess",
+      "MongoDB"
+    ],
+    "related_record_ids": [
+      "REC-001",
+      "REC-016",
+      "REC-031",
+      "REC-066"
+    ],
+    "importance_score": 0.93,
+    "historical_context": "Key technical debate explaining why alternatives to MongoDB were rejected in Project Alpha."
+  },
+  {
+    "id": "REC-047",
+    "org_id": "org-nexora",
+    "title": "Tech Thread: CDC Ordering Guarantees During Alpha Dual-Write",
+    "content": "Engineering discussion on preventing out-of-order overwrites during Kafka Debezium replay. Sofia Alvarez proposed monotonic Lamport version counters (`sync_version`) checked conditionally in MongoDB `updateOne` filters so stale MySQL events never overwrite newer document writes.",
+    "source_type": "discussion",
+    "author": "Sofia Alvarez",
+    "author_id": "emp-05",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-03-11T13:20:00Z",
+    "updated_date": "2025-03-11T18:00:00Z",
+    "keywords": [
+      "CDC ordering",
+      "Lamport counter",
+      "Debezium",
+      "idempotent upsert"
+    ],
+    "extracted_entities": [
+      "Sofia Alvarez",
+      "Kafka",
+      "Debezium",
+      "MongoDB",
+      "Project Alpha"
+    ],
+    "related_record_ids": [
+      "REC-002",
+      "REC-032"
+    ],
+    "importance_score": 0.84,
+    "historical_context": "Solved race conditions during live dual-write database migration."
+  },
+  {
+    "id": "REC-048",
+    "org_id": "org-nexora",
+    "title": "Tech Thread: Comparing PgBouncer Session vs Transaction Pooling for Beta",
+    "content": "Discussion between Priya Nair and Noah Takahashi after INC-2025-0618. Session pooling failed to multiplex connections because idle keepalive pods held connections indefinitely. Transaction pooling increased connection reuse 11x once ORM prepared statements were switched to simple query protocol.",
+    "source_type": "discussion",
+    "author": "Priya Nair",
+    "author_id": "emp-03",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-06-18T19:00:00Z",
+    "updated_date": "2025-06-19T09:00:00Z",
+    "keywords": [
+      "PgBouncer",
+      "transaction pooling",
+      "session pooling",
+      "prepared statements"
+    ],
+    "extracted_entities": [
+      "Priya Nair",
+      "Noah Takahashi",
+      "PgBouncer",
+      "PostgreSQL",
+      "Project Beta"
+    ],
+    "related_record_ids": [
+      "REC-006",
+      "REC-035",
+      "REC-059",
+      "REC-069"
+    ],
+    "importance_score": 0.9,
+    "historical_context": "Captured exact configuration trade-offs when deploying PgBouncer in Project Beta."
+  },
+  {
+    "id": "REC-049",
+    "org_id": "org-nexora",
+    "title": "Tech Thread: Read-Replica Lag Routing & Read-Your-Own-Writes Consistency",
+    "content": "Discussion on preventing stale reads when Project Beta partners create a webhook endpoint and immediately query it. Noah Takahashi implemented a 5-second Redis sticky-primary hint cookie per tenant after mutations, routing subsequent reads to primary until replica LSN catches up.",
+    "source_type": "discussion",
+    "author": "Noah Takahashi",
+    "author_id": "emp-10",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-07-02T14:15:00Z",
+    "updated_date": "2025-07-02T17:45:00Z",
+    "keywords": [
+      "replica lag",
+      "read-your-own-writes",
+      "LSN",
+      "sticky primary"
+    ],
+    "extracted_entities": [
+      "Noah Takahashi",
+      "PostgreSQL",
+      "Redis",
+      "Project Beta"
+    ],
+    "related_record_ids": [
+      "REC-006",
+      "REC-068"
+    ],
+    "importance_score": 0.82,
+    "historical_context": "Addressed eventual consistency edge cases after Project Beta read scaling."
+  },
+  {
+    "id": "REC-050",
+    "org_id": "org-nexora",
+    "title": "Tech Thread: Refresh Token Reuse Detection vs Mobile Parallelism",
+    "content": "Deep technical thread between David Kowalski and Claire Dupont analyzing OAuth2 RFC 9700 rotation guidance. Pure single-use revocation broke whenever mobile apps woke from background and fired 3 parallel network calls. Adding a 15-second Redis-locked grace window preserved replay protection while eliminating false sign-outs.",
+    "source_type": "discussion",
+    "author": "Claire Dupont",
+    "author_id": "emp-09",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-08-22T10:30:00Z",
+    "updated_date": "2025-08-23T15:00:00Z",
+    "keywords": [
+      "OAuth2",
+      "RFC 9700",
+      "refresh token rotation",
+      "mobile concurrency",
+      "grace window"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "Claire Dupont",
+      "OAuth2",
+      "Redis",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-009",
+      "REC-024",
+      "REC-038",
+      "REC-061",
+      "REC-071"
+    ],
+    "importance_score": 0.92,
+    "historical_context": "Technical rationale behind the grace-window lock decision in Project Gamma."
+  },
+  {
+    "id": "REC-051",
+    "org_id": "org-nexora",
+    "title": "Tech Thread: Short-Lived JWTs vs Redis Session Introspection",
+    "content": "Debate on balancing instant logout revocation against gateway latency. David Kowalski settled on 10-minute stateless RS256 JWTs paired with a lightweight Redis revocation bloom/denylist checked only on privileged mutations and token refreshes.",
+    "source_type": "discussion",
+    "author": "David Kowalski",
+    "author_id": "emp-04",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-09-05T11:00:00Z",
+    "updated_date": "2025-09-05T16:20:00Z",
+    "keywords": [
+      "JWT",
+      "RS256",
+      "revocation denylist",
+      "stateless auth"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "JWT",
+      "Redis",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-037",
+      "REC-070"
+    ],
+    "importance_score": 0.83,
+    "historical_context": "Balanced sub-millisecond JWT verification with emergency revocation."
+  },
+  {
+    "id": "REC-052",
+    "org_id": "org-nexora",
+    "title": "Tech Thread: Preventing Hot-Account Lock Contention in Payout Batches",
+    "content": "Discussion between Liam OConnor and Marcus Chen on lock contention on the single `platform_escrow` ledger row during Friday payout runs. Solved by sharding internal escrow into 16 sub-accounts summed via materialized view.",
+    "source_type": "discussion",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-11-03T15:40:00Z",
+    "updated_date": "2025-11-04T10:00:00Z",
+    "keywords": [
+      "escrow sharding",
+      "lock contention",
+      "payout batch",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "Marcus Chen",
+      "PostgreSQL",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-026",
+      "REC-040",
+      "REC-062",
+      "REC-072"
+    ],
+    "importance_score": 0.86,
+    "historical_context": "Removed throughput ceiling on Project Delta batch disbursements."
+  },
+  {
+    "id": "REC-053",
+    "org_id": "org-nexora",
+    "title": "Tech Thread: Synchronous vs Asynchronous Webhook Processing Pipeline",
+    "content": "Post-incident discussion analyzing why calling the external tax API synchronously inside the Stripe webhook handler caused 5-second timeouts and retry storms. Agreed on fast inbox persistence + async BullMQ worker decoupling.",
+    "source_type": "discussion",
+    "author": "Hannah Brooks",
+    "author_id": "emp-07",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-11-20T12:15:00Z",
+    "updated_date": "2025-11-20T16:45:00Z",
+    "keywords": [
+      "async webhook",
+      "BullMQ",
+      "tax API timeout",
+      "retry storm"
+    ],
+    "extracted_entities": [
+      "Hannah Brooks",
+      "Liam OConnor",
+      "Stripe",
+      "BullMQ",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-012",
+      "REC-027",
+      "REC-041",
+      "REC-063",
+      "REC-073"
+    ],
+    "importance_score": 0.91,
+    "historical_context": "Explains architectural shift to async outbox processing in Project Delta."
+  },
+  {
+    "id": "REC-054",
+    "org_id": "org-nexora",
+    "title": "Tech Thread: Hybrid RRF Weights & Graph Expansion Depth in Phoenix",
+    "content": "Discussion between Arjun Mehta and Victor Morales tuning Reciprocal Rank Fusion (`k=60`) and 1-hop vs 2-hop graph context expansion. 1-hop relationship expansion boosted multi-document reasoning accuracy by 19% without overflowing LLM context windows.",
+    "source_type": "discussion",
+    "author": "Arjun Mehta",
+    "author_id": "emp-08",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-03-08T14:00:00Z",
+    "updated_date": "2026-03-08T17:30:00Z",
+    "keywords": [
+      "Reciprocal Rank Fusion",
+      "graph expansion",
+      "RAG context window",
+      "Project Phoenix"
+    ],
+    "extracted_entities": [
+      "Arjun Mehta",
+      "Victor Morales",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-014",
+      "REC-029",
+      "REC-043",
+      "REC-074"
+    ],
+    "importance_score": 0.88,
+    "historical_context": "Tuned RAG retrieval fusion parameters for Project Phoenix."
+  },
+  {
+    "id": "REC-055",
+    "org_id": "org-nexora",
+    "title": "Tech Thread: HNSW Memory Footprint vs Quantization Trade-offs",
+    "content": "Discussion evaluating float32 vs scalar int8 vector storage for 1M+ organizational chunks. Int8 quantization reduced RAM footprint by 3.7x while preserving 98.9% Recall@10 after rescoring top-40 candidates with float32.",
+    "source_type": "discussion",
+    "author": "Victor Morales",
+    "author_id": "emp-12",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-04-28T13:10:00Z",
+    "updated_date": "2026-04-28T16:50:00Z",
+    "keywords": [
+      "HNSW",
+      "int8 quantization",
+      "rescoring",
+      "Recall@10"
+    ],
+    "extracted_entities": [
+      "Victor Morales",
+      "Arjun Mehta",
+      "HNSW",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-015",
+      "REC-065",
+      "REC-075"
+    ],
+    "importance_score": 0.85,
+    "historical_context": "Cut vector search infrastructure cost while maintaining precision."
+  },
+  {
+    "id": "REC-056",
+    "org_id": "org-nexora",
+    "title": "Problem-Solution: Project Alpha Database Latency & Connection Pool Exhaustion",
+    "content": "PROBLEM: Project Alpha suffered two sequential database bottlenecks in Q1-Q2 2025: (1) MySQL EAV schema contention causing 4.2s p99 query latency and 504 timeouts; (2) Post-migration MongoDB `mongos` connection saturation (3,900 open sockets across 42 Node.js pods) causing morning batch timeouts.\nSOLUTION: Migrated dynamic workspace/memory records to MongoDB Atlas with compound shard key `{org_id, project_id}` (ADR-001), and capped worker pools (`maxPoolSize: 15`, `minPoolSize: 3`, `maxIdleTimeMS: 30000`) with jittered exponential backoff. Result: p99 query latency dropped from 4,200ms to 145ms and socket errors dropped to zero.",
+    "source_type": "problem_solution",
+    "author": "Marcus Chen",
+    "author_id": "emp-02",
+    "department": "Backend Infrastructure",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-04-12T15:00:00Z",
+    "updated_date": "2025-04-12T15:00:00Z",
+    "keywords": [
+      "database latency",
+      "connection pool exhaustion",
+      "MySQL to MongoDB",
+      "maxPoolSize",
+      "Project Alpha"
+    ],
+    "extracted_entities": [
+      "Marcus Chen",
+      "Sofia Alvarez",
+      "Priya Nair",
+      "Project Alpha",
+      "MySQL",
+      "MongoDB"
+    ],
+    "related_record_ids": [
+      "REC-001",
+      "REC-003",
+      "REC-016",
+      "REC-018",
+      "REC-059",
+      "REC-066",
+      "REC-067",
+      "REC-076"
+    ],
+    "importance_score": 0.98,
+    "historical_context": "Canonical Problem-Solution record for Project Alpha database & pooling issues; later reused by Project Beta."
+  },
+  {
+    "id": "REC-057",
+    "org_id": "org-nexora",
+    "title": "Problem-Solution: Kafka Debezium Dual-Write Out-of-Order Overwrites",
+    "content": "PROBLEM: During shadow migration from MySQL to MongoDB, delayed CDC replay messages occasionally overwrote fresher writes.\nSOLUTION: Added monotonic `sync_version` timestamps and conditional `updateOne({ _id, sync_version: { $lt: incomingVersion } })` guards, achieving 100% checksum parity across 14M migrated records.",
+    "source_type": "problem_solution",
+    "author": "Sofia Alvarez",
+    "author_id": "emp-05",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-03-21T14:00:00Z",
+    "updated_date": "2025-03-21T14:00:00Z",
+    "keywords": [
+      "CDC",
+      "Debezium",
+      "out-of-order writes",
+      "optimistic concurrency",
+      "Project Alpha"
+    ],
+    "extracted_entities": [
+      "Sofia Alvarez",
+      "Debezium",
+      "Kafka",
+      "MongoDB",
+      "Project Alpha"
+    ],
+    "related_record_ids": [
+      "REC-002",
+      "REC-047",
+      "REC-076"
+    ],
+    "importance_score": 0.86,
+    "historical_context": "Prevented data regression during Project Alpha live cutover."
+  },
+  {
+    "id": "REC-058",
+    "org_id": "org-nexora",
+    "title": "Problem-Solution: Unbounded JSON Payload Bloat in Alpha Event Logs",
+    "content": "PROBLEM: Certain enterprise webhook payloads exceeded 4MB, slowing MongoDB document reads and network serialization.\nSOLUTION: Implemented Zstd payload compression for payloads >64KB and offloaded raw binary blobs >512KB to object storage with SHA-256 pointers, cutting collection size by 62%.",
+    "source_type": "problem_solution",
+    "author": "Sofia Alvarez",
+    "author_id": "emp-05",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-04-22T11:30:00Z",
+    "updated_date": "2025-04-22T11:30:00Z",
+    "keywords": [
+      "Zstd compression",
+      "payload bloat",
+      "object storage",
+      "Project Alpha"
+    ],
+    "extracted_entities": [
+      "Sofia Alvarez",
+      "MongoDB",
+      "Zstd",
+      "Project Alpha"
+    ],
+    "related_record_ids": [
+      "REC-032",
+      "REC-076"
+    ],
+    "importance_score": 0.8,
+    "historical_context": "Sustained Project Alpha storage efficiency post-migration."
+  },
+  {
+    "id": "REC-059",
+    "org_id": "org-nexora",
+    "title": "Problem-Solution: Project Beta Database Connection Exhaustion & Replica Lag",
+    "content": "PROBLEM: Project Beta Partner API suffered 14-minute HTTP 503 outages when 60 Kubernetes pods saturated PostgreSQL `max_connections=500` and caused 47-second read-replica WAL lag during partner sync bursts.\nSOLUTION: Reused Project Alpha's bounded connection-pool architecture (REC-056) adapted for PostgreSQL: deployed PgBouncer sidecars in transaction-pooling mode (`default_pool_size=25`), disabled conflicting server-side prepared statements, and routed read-only analytics to lagged-aware replicas. Active DB connections fell from 498 to 44.",
+    "source_type": "problem_solution",
+    "author": "Priya Nair",
+    "author_id": "emp-03",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-06-21T12:00:00Z",
+    "updated_date": "2025-06-21T12:00:00Z",
+    "keywords": [
+      "connection exhaustion",
+      "PgBouncer",
+      "replica lag",
+      "Project Beta",
+      "Project Alpha reuse"
+    ],
+    "extracted_entities": [
+      "Priya Nair",
+      "Noah Takahashi",
+      "Project Beta",
+      "Project Alpha",
+      "PgBouncer",
+      "PostgreSQL"
+    ],
+    "related_record_ids": [
+      "REC-006",
+      "REC-021",
+      "REC-035",
+      "REC-048",
+      "REC-056",
+      "REC-069",
+      "REC-077"
+    ],
+    "importance_score": 0.97,
+    "historical_context": "Direct cross-project reuse of Project Alpha pooling solution for Project Beta."
+  },
+  {
+    "id": "REC-060",
+    "org_id": "org-nexora",
+    "title": "Problem-Solution: Redis Entitlement Cache Stampede Under Burst Traffic",
+    "content": "PROBLEM: Simultaneous TTL expiration of high-traffic partner keys triggered thundering-herd database queries spiking PostgreSQL CPU to 88%.\nSOLUTION: Implemented in-process single-flight request coalescing + +/-20% TTL jitter + Envoy circuit breakers, reducing origin QPS spikes by 91%.",
+    "source_type": "problem_solution",
+    "author": "Noah Takahashi",
+    "author_id": "emp-10",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-07-14T15:00:00Z",
+    "updated_date": "2025-07-14T15:00:00Z",
+    "keywords": [
+      "cache stampede",
+      "single-flight",
+      "TTL jitter",
+      "Redis",
+      "Project Beta"
+    ],
+    "extracted_entities": [
+      "Noah Takahashi",
+      "Redis",
+      "Envoy",
+      "Project Beta"
+    ],
+    "related_record_ids": [
+      "REC-007",
+      "REC-022",
+      "REC-036",
+      "REC-077"
+    ],
+    "importance_score": 0.85,
+    "historical_context": "Eliminated secondary database load spikes in Project Beta."
+  },
+  {
+    "id": "REC-061",
+    "org_id": "org-nexora",
+    "title": "Problem-Solution: OAuth2 Concurrent Refresh Token Logout Bug",
+    "content": "PROBLEM: 11% of mobile users in Project Gamma were unexpectedly signed out when foregrounding the app triggered concurrent `/auth/refresh` requests that tripped single-use refresh token reuse detection.\nSOLUTION: Implemented an atomic Redis Lua distributed lock (`SET NX PX 3000`) and a 15-second grace window caching the newly minted token pair for identical in-flight refresh requests, while still revoking the token family on post-grace replay.",
+    "source_type": "problem_solution",
+    "author": "David Kowalski",
+    "author_id": "emp-04",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-08-28T16:30:00Z",
+    "updated_date": "2025-08-28T16:30:00Z",
+    "keywords": [
+      "OAuth2",
+      "refresh token",
+      "authentication failure",
+      "Redis Lua",
+      "grace window",
+      "Project Gamma"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "Claire Dupont",
+      "Redis",
+      "OAuth2",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-009",
+      "REC-024",
+      "REC-038",
+      "REC-050",
+      "REC-071",
+      "REC-078"
+    ],
+    "importance_score": 0.96,
+    "historical_context": "Canonical resolution for the Project Gamma authentication failure."
+  },
+  {
+    "id": "REC-062",
+    "org_id": "org-nexora",
+    "title": "Problem-Solution: Escrow Row Lock Contention During Friday Settlement Runs",
+    "content": "PROBLEM: Concurrent payout jobs updated a single global `platform_escrow` row, causing lock wait timeouts.\nSOLUTION: Partitioned `platform_escrow` into 16 deterministic hash buckets and aggregated totals asynchronously, increasing payout throughput 9x.",
+    "source_type": "problem_solution",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-11-05T14:00:00Z",
+    "updated_date": "2025-11-05T14:00:00Z",
+    "keywords": [
+      "escrow sharding",
+      "row lock",
+      "payout throughput",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "PostgreSQL",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-052",
+      "REC-072",
+      "REC-079"
+    ],
+    "importance_score": 0.85,
+    "historical_context": "Scaled financial ledger write concurrency in Project Delta."
+  },
+  {
+    "id": "REC-063",
+    "org_id": "org-nexora",
+    "title": "Problem-Solution: Stripe Webhook Retry Storm & Duplicate Ledger Postings",
+    "content": "PROBLEM: Synchronous tax API latency (>5s) caused Stripe webhook timeouts, triggering retry storms and 43 duplicate invoice settlements in Project Delta.\nSOLUTION: Decoupled ingestion via an idempotent `webhook_inbox` table with unique `(provider, external_event_id)` constraint (`ON CONFLICT DO NOTHING`), returning HTTP 202 immediately and processing downstream tax/ledger steps in BullMQ workers.",
+    "source_type": "problem_solution",
+    "author": "Hannah Brooks",
+    "author_id": "emp-07",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-11-28T11:00:00Z",
+    "updated_date": "2025-11-28T11:00:00Z",
+    "keywords": [
+      "webhook retry storm",
+      "idempotency key",
+      "duplicate invoices",
+      "BullMQ",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Hannah Brooks",
+      "Liam OConnor",
+      "Stripe",
+      "BullMQ",
+      "PostgreSQL",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-012",
+      "REC-027",
+      "REC-041",
+      "REC-053",
+      "REC-073",
+      "REC-079"
+    ],
+    "importance_score": 0.96,
+    "historical_context": "Resolved duplicate payment postings in Project Delta."
+  },
+  {
+    "id": "REC-064",
+    "org_id": "org-nexora",
+    "title": "Problem-Solution: Cold-Start Retrieval Misses on Technical Error Codes",
+    "content": "PROBLEM: Pure semantic vector search missed exact identifiers like `ADR-001`, `INC-2025-0618`, and `SQLSTATE 53300`.\nSOLUTION: Combined dense semantic cosine retrieval with BM25 lexical scoring via Reciprocal Rank Fusion (`k=60`) and exact-ID boost, raising Recall@5 from 71% to 94%.",
+    "source_type": "problem_solution",
+    "author": "Victor Morales",
+    "author_id": "emp-12",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-03-10T15:00:00Z",
+    "updated_date": "2026-03-10T15:00:00Z",
+    "keywords": [
+      "BM25",
+      "Reciprocal Rank Fusion",
+      "hybrid retrieval",
+      "Recall@5",
+      "Project Phoenix"
+    ],
+    "extracted_entities": [
+      "Victor Morales",
+      "Arjun Mehta",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-014",
+      "REC-029",
+      "REC-054",
+      "REC-074"
+    ],
+    "importance_score": 0.91,
+    "historical_context": "Core search quality fix for Project Phoenix RAG engine."
+  },
+  {
+    "id": "REC-065",
+    "org_id": "org-nexora",
+    "title": "Problem-Solution: HNSW Tail Latency & Ungrounded Answer Prevention",
+    "content": "PROBLEM: Filtered tenant vector queries hit 900ms tail latency, and low-relevance queries occasionally produced speculative LLM summaries.\nSOLUTION: Applied int8 vector quantization with top-40 float32 rescoring (`efSearch=64`) reducing p99 retrieval to 162ms, and enforced a minimum similarity abstention gate so answers are never fabricated when evidence is insufficient.",
+    "source_type": "problem_solution",
+    "author": "Arjun Mehta",
+    "author_id": "emp-08",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-05-18T14:00:00Z",
+    "updated_date": "2026-05-18T14:00:00Z",
+    "keywords": [
+      "HNSW",
+      "int8 quantization",
+      "abstention gate",
+      "zero hallucination",
+      "Project Phoenix"
+    ],
+    "extracted_entities": [
+      "Arjun Mehta",
+      "Victor Morales",
+      "HNSW",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-015",
+      "REC-030",
+      "REC-055",
+      "REC-075",
+      "REC-080"
+    ],
+    "importance_score": 0.93,
+    "historical_context": "Hardened latency and factual grounding guarantees in Project Phoenix."
+  },
+  {
+    "id": "REC-066",
+    "org_id": "org-nexora",
+    "title": "ADR-001: Migrate Project Alpha Dynamic Records from MySQL to MongoDB",
+    "content": "DECISION: Migrate Project Alpha semi-structured organizational memory and telemetry payloads from MySQL 8.0 EAV tables to MongoDB Atlas, while keeping strict financial billing references in PostgreSQL. TRIGGER: Q1 2025 InnoDB lock contention and 4.2s p99 latency. ALTERNATIVES: (1) MySQL read replicas + composite indexes; (2) Vitess horizontal sharding; (3) MongoDB Atlas document store. OUTCOME: p99 latency dropped 96% (4,200ms -> 145ms) and schema-alter stalls were eliminated.",
+    "source_type": "decision",
+    "author": "Elena Vance",
+    "author_id": "emp-01",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-02-26T17:00:00Z",
+    "updated_date": "2025-03-30T10:00:00Z",
+    "keywords": [
+      "ADR-001",
+      "MySQL to MongoDB",
+      "architecture decision",
+      "Project Alpha",
+      "database migration"
+    ],
+    "extracted_entities": [
+      "Elena Vance",
+      "Marcus Chen",
+      "Priya Nair",
+      "Sofia Alvarez",
+      "MySQL",
+      "MongoDB",
+      "Project Alpha"
+    ],
+    "related_record_ids": [
+      "REC-001",
+      "REC-016",
+      "REC-017",
+      "REC-031",
+      "REC-046",
+      "REC-056",
+      "REC-076"
+    ],
+    "importance_score": 0.99,
+    "historical_context": "Flagship architecture decision explaining why Nexora migrated Project Alpha from MySQL to MongoDB."
+  },
+  {
+    "id": "REC-067",
+    "org_id": "org-nexora",
+    "title": "ADR-002: Enforce Bounded Worker Connection Pools (maxPoolSize=15)",
+    "content": "DECISION: Mandate explicit client connection pool ceilings (`maxPoolSize=15`, `maxIdleTimeMS=30000`) and jittered exponential backoff across all Project Alpha Node.js pods. TRIGGER: Post-migration `mongos` socket saturation (3,900 connections). OUTCOME: Cluster connections stabilized at 610 with zero batch timeouts.",
+    "source_type": "decision",
+    "author": "Marcus Chen",
+    "author_id": "emp-02",
+    "department": "Backend Infrastructure",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-04-09T16:00:00Z",
+    "updated_date": "2025-04-09T16:00:00Z",
+    "keywords": [
+      "ADR-002",
+      "maxPoolSize",
+      "connection pooling",
+      "Project Alpha"
+    ],
+    "extracted_entities": [
+      "Marcus Chen",
+      "Sofia Alvarez",
+      "Priya Nair",
+      "Project Alpha",
+      "MongoDB"
+    ],
+    "related_record_ids": [
+      "REC-003",
+      "REC-018",
+      "REC-056",
+      "REC-076"
+    ],
+    "importance_score": 0.92,
+    "historical_context": "Established company-wide connection pool governance starting in Project Alpha."
+  },
+  {
+    "id": "REC-068",
+    "org_id": "org-nexora",
+    "title": "ADR-003: Sticky-Primary Read Routing After Partner Mutations",
+    "content": "DECISION: Route reads to primary PostgreSQL for 5 seconds following a tenant write via Redis LSN session hints. TRIGGER: Eventual-consistency stale reads after webhook registration in Project Beta. OUTCOME: Eliminated read-after-write UI glitches while keeping 82% read traffic on replicas.",
+    "source_type": "decision",
+    "author": "Noah Takahashi",
+    "author_id": "emp-10",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-07-03T15:00:00Z",
+    "updated_date": "2025-07-03T15:00:00Z",
+    "keywords": [
+      "ADR-003",
+      "sticky primary",
+      "replica lag",
+      "Project Beta"
+    ],
+    "extracted_entities": [
+      "Noah Takahashi",
+      "PostgreSQL",
+      "Redis",
+      "Project Beta"
+    ],
+    "related_record_ids": [
+      "REC-049",
+      "REC-077"
+    ],
+    "importance_score": 0.84,
+    "historical_context": "Resolved read-your-own-writes consistency in Project Beta."
+  },
+  {
+    "id": "REC-069",
+    "org_id": "org-nexora",
+    "title": "ADR-004: Standardize PgBouncer Transaction Pooling Across Postgres Services",
+    "content": "DECISION: Deploy PgBouncer sidecars in `transaction` pooling mode (`default_pool_size=25`) in front of all Backend Infrastructure PostgreSQL clusters. TRIGGER: INC-2025-0618 14-minute outage in Project Beta, directly applying lessons from Project Alpha REC-056. ALTERNATIVES: Vertically scaling RDS max_connections (rejected due to memory overhead) or rewriting gateway in serverless queues. OUTCOME: Active Postgres connections fell 91% (498 -> 44).",
+    "source_type": "decision",
+    "author": "Priya Nair",
+    "author_id": "emp-03",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-06-20T14:00:00Z",
+    "updated_date": "2025-06-20T14:00:00Z",
+    "keywords": [
+      "ADR-004",
+      "PgBouncer",
+      "transaction pooling",
+      "Project Beta",
+      "Project Alpha"
+    ],
+    "extracted_entities": [
+      "Priya Nair",
+      "Marcus Chen",
+      "Noah Takahashi",
+      "PgBouncer",
+      "Project Beta",
+      "Project Alpha"
+    ],
+    "related_record_ids": [
+      "REC-006",
+      "REC-021",
+      "REC-035",
+      "REC-048",
+      "REC-056",
+      "REC-059",
+      "REC-077"
+    ],
+    "importance_score": 0.96,
+    "historical_context": "Cross-project infrastructure decision inspired by Project Alpha pooling lessons."
+  },
+  {
+    "id": "REC-070",
+    "org_id": "org-nexora",
+    "title": "ADR-005: Adopt Short-Lived RS256 JWTs With Redis Revocation Denylist",
+    "content": "DECISION: Issue 10-minute RS256 access tokens verified via JWKS alongside a Redis revocation denylist for compromised sessions. TRIGGER: Need for sub-millisecond gateway auth with rapid emergency logout capability in Project Gamma.",
+    "source_type": "decision",
+    "author": "David Kowalski",
+    "author_id": "emp-04",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-08-05T16:00:00Z",
+    "updated_date": "2025-08-05T16:00:00Z",
+    "keywords": [
+      "ADR-005",
+      "RS256",
+      "JWT",
+      "JWKS",
+      "Project Gamma"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "JWT",
+      "Redis",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-037",
+      "REC-051",
+      "REC-078"
+    ],
+    "importance_score": 0.87,
+    "historical_context": "Core token architecture decision for Project Gamma."
+  },
+  {
+    "id": "REC-071",
+    "org_id": "org-nexora",
+    "title": "ADR-006: 15-Second Redis-Locked Grace Window for OAuth2 Refresh Rotation",
+    "content": "DECISION: Retain rotated refresh token mappings in Redis for a 15-second atomic grace window locked via Lua script. TRIGGER: 11% mobile user logout spike caused by parallel foreground API refreshes in Project Gamma. ALTERNATIVES: Disabling rotation entirely (rejected for security risk) or client-only mutex (insufficient across background extensions). OUTCOME: Unexpected sign-outs dropped from 11% to 0.02%.",
+    "source_type": "decision",
+    "author": "David Kowalski",
+    "author_id": "emp-04",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-08-26T15:00:00Z",
+    "updated_date": "2025-08-26T15:00:00Z",
+    "keywords": [
+      "ADR-006",
+      "OAuth2",
+      "refresh token grace window",
+      "Redis Lua",
+      "Project Gamma"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "Claire Dupont",
+      "OAuth2",
+      "Redis",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-009",
+      "REC-024",
+      "REC-038",
+      "REC-050",
+      "REC-061",
+      "REC-078"
+    ],
+    "importance_score": 0.95,
+    "historical_context": "Preserved strict token rotation security while fixing mobile concurrency UX."
+  },
+  {
+    "id": "REC-072",
+    "org_id": "org-nexora",
+    "title": "ADR-007: Shard Internal Escrow Accounts & Use Advisory Row Locks",
+    "content": "DECISION: Replace SERIALIZABLE isolation on hot settlement accounts with 16-way sharded escrow buckets and `pg_advisory_xact_lock`. TRIGGER: 6.4% serialization failures under payout load in Project Delta. OUTCOME: Retry rate fell to 0.08% with 9x throughput gain.",
+    "source_type": "decision",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-11-04T16:30:00Z",
+    "updated_date": "2025-11-04T16:30:00Z",
+    "keywords": [
+      "ADR-007",
+      "escrow sharding",
+      "pg_advisory_xact_lock",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "Marcus Chen",
+      "PostgreSQL",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-011",
+      "REC-026",
+      "REC-052",
+      "REC-062",
+      "REC-079"
+    ],
+    "importance_score": 0.88,
+    "historical_context": "Enabled high-concurrency financial ledger posting in Project Delta."
+  },
+  {
+    "id": "REC-073",
+    "org_id": "org-nexora",
+    "title": "ADR-008: Idempotent Webhook Inbox + Async BullMQ Outbox Processing",
+    "content": "DECISION: Persist all payment webhooks immediately into `webhook_inbox` with unique `(provider, external_event_id)` constraints before HTTP 202 acknowledgement, deferring tax and ledger calls to async BullMQ workers. TRIGGER: November 2025 retry storm causing 43 duplicate customer settlements in Project Delta. OUTCOME: Zero duplicate invoices across 2.4M subsequent webhooks.",
+    "source_type": "decision",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2025-11-24T17:00:00Z",
+    "updated_date": "2025-11-24T17:00:00Z",
+    "keywords": [
+      "ADR-008",
+      "idempotent webhook",
+      "payment module",
+      "BullMQ",
+      "Project Delta"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "Hannah Brooks",
+      "Stripe",
+      "BullMQ",
+      "Project Delta"
+    ],
+    "related_record_ids": [
+      "REC-012",
+      "REC-027",
+      "REC-041",
+      "REC-053",
+      "REC-063",
+      "REC-079"
+    ],
+    "importance_score": 0.96,
+    "historical_context": "Key payment module decision ensuring zero duplicate billing."
+  },
+  {
+    "id": "REC-074",
+    "org_id": "org-nexora",
+    "title": "ADR-009: Adopt Hybrid Dense + BM25 RRF + 1-Hop Graph RAG Retrieval",
+    "content": "DECISION: Standardize Project Phoenix retrieval on Reciprocal Rank Fusion combining semantic embeddings and BM25 lexical search, expanded with 1-hop knowledge graph relationships. TRIGGER: Pure vector search scored 71% Recall@5 on exact incident/ADR identifiers. OUTCOME: Recall@5 reached 94%.",
+    "source_type": "decision",
+    "author": "Arjun Mehta",
+    "author_id": "emp-08",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-03-09T17:00:00Z",
+    "updated_date": "2026-03-09T17:00:00Z",
+    "keywords": [
+      "ADR-009",
+      "Hybrid RAG",
+      "BM25",
+      "RRF",
+      "knowledge graph",
+      "Project Phoenix"
+    ],
+    "extracted_entities": [
+      "Arjun Mehta",
+      "Victor Morales",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-014",
+      "REC-029",
+      "REC-043",
+      "REC-054",
+      "REC-064",
+      "REC-080"
+    ],
+    "importance_score": 0.94,
+    "historical_context": "Core AI retrieval architecture decision for Project Phoenix."
+  },
+  {
+    "id": "REC-075",
+    "org_id": "org-nexora",
+    "title": "ADR-010: Mandatory Evidence Abstention Gate & Source Citation Schema",
+    "content": "DECISION: Enforce strict similarity threshold gating and structured source-citation JSON output on all Project Phoenix AI Assistant responses; decline explicitly when retrieved organizational records lack sufficient evidence. TRIGGER: 14% speculation rate on unanswerable benchmark probes. OUTCOME: Zero fabricated citations in pre-GA audit.",
+    "source_type": "decision",
+    "author": "Arjun Mehta",
+    "author_id": "emp-08",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-05-16T16:00:00Z",
+    "updated_date": "2026-05-16T16:00:00Z",
+    "keywords": [
+      "ADR-010",
+      "abstention gate",
+      "grounded citations",
+      "Project Phoenix"
+    ],
+    "extracted_entities": [
+      "Arjun Mehta",
+      "David Kowalski",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-015",
+      "REC-030",
+      "REC-045",
+      "REC-065",
+      "REC-080"
+    ],
+    "importance_score": 0.93,
+    "historical_context": "Guarantees enterprise trustworthiness and auditability of Project Phoenix AI."
+  },
+  {
+    "id": "REC-076",
+    "org_id": "org-nexora",
+    "title": "Project Alpha Final Resolution & Architecture Transformation Report",
+    "content": "Executive completion report for Project Alpha authored by Elena Vance and Marcus Chen. Summarizes the end-to-end transformation: (1) Q1 2025 MySQL EAV lock contention and 4.2s p99 latency escalated in REC-001/REC-016; (2) Technical comparison in RFC-014/REC-046 rejecting Vitess sharding in favor of MongoDB Atlas (ADR-001); (3) Zero-downtime Debezium CDC migration with 99.999% parity; (4) Post-cutover worker connection pool tuning (`maxPoolSize=15`, ADR-002). Final metrics: p99 query latency improved 96% (4,200ms to 145ms), database IOPS spend dropped 34%, and zero schema-alter outages over 12 months.",
+    "source_type": "report",
+    "author": "Elena Vance",
+    "author_id": "emp-01",
+    "department": "Platform Engineering",
+    "project": "Project Alpha",
+    "project_id": "proj-alpha",
+    "created_date": "2025-05-15T17:00:00Z",
+    "updated_date": "2025-05-15T17:00:00Z",
+    "keywords": [
+      "Project Alpha",
+      "final report",
+      "MySQL to MongoDB",
+      "96% latency improvement",
+      "ADR-001"
+    ],
+    "extracted_entities": [
+      "Elena Vance",
+      "Marcus Chen",
+      "Sofia Alvarez",
+      "Priya Nair",
+      "Project Alpha",
+      "MySQL",
+      "MongoDB"
+    ],
+    "related_record_ids": [
+      "REC-001",
+      "REC-002",
+      "REC-003",
+      "REC-017",
+      "REC-018",
+      "REC-056",
+      "REC-066",
+      "REC-067"
+    ],
+    "importance_score": 0.99,
+    "historical_context": "Authoritative final report closing the Project Alpha database migration lifecycle."
+  },
+  {
+    "id": "REC-077",
+    "org_id": "org-nexora",
+    "title": "Project Beta H2 Infrastructure Resilience & Pooling Report",
+    "content": "Mid-program report reviewing Project Beta API gateway stability. Highlights successful resolution of INC-2025-0618 connection pool exhaustion using PgBouncer transaction pooling (ADR-004, directly adapted from Project Alpha REC-056) and Redis single-flight anti-stampede caching. Sustained 12,500 req/s at 138ms p99 latency with <15ms replica lag.",
+    "source_type": "report",
+    "author": "Priya Nair",
+    "author_id": "emp-03",
+    "department": "Backend Infrastructure",
+    "project": "Project Beta",
+    "project_id": "proj-beta",
+    "created_date": "2025-08-15T16:00:00Z",
+    "updated_date": "2025-08-15T16:00:00Z",
+    "keywords": [
+      "Project Beta",
+      "resilience report",
+      "PgBouncer",
+      "12500 rps",
+      "Project Alpha reuse"
+    ],
+    "extracted_entities": [
+      "Priya Nair",
+      "Noah Takahashi",
+      "Marcus Chen",
+      "Project Beta",
+      "Project Alpha",
+      "PgBouncer"
+    ],
+    "related_record_ids": [
+      "REC-006",
+      "REC-021",
+      "REC-023",
+      "REC-059",
+      "REC-060",
+      "REC-069"
+    ],
+    "importance_score": 0.94,
+    "historical_context": "Documents verified production impact of cross-project connection pooling reuse."
+  },
+  {
+    "id": "REC-078",
+    "org_id": "org-nexora",
+    "title": "Project Gamma Security Audit & Institutional Knowledge Handoff Report",
+    "content": "Final stabilization and SOC2 audit report for Project Gamma authored by David Kowalski. Confirms 99.98% mobile auth success rate post-ADR-006 grace-window deployment, zero SOC2 findings on JWKS key rotation, and complete documentation capture prior to Senior Identity Engineer Claire Dupont's departure.",
+    "source_type": "report",
+    "author": "David Kowalski",
+    "author_id": "emp-04",
+    "department": "Security & Identity",
+    "project": "Project Gamma",
+    "project_id": "proj-gamma",
+    "created_date": "2025-10-05T17:00:00Z",
+    "updated_date": "2025-10-05T17:00:00Z",
+    "keywords": [
+      "Project Gamma",
+      "SOC2 report",
+      "auth stability",
+      "knowledge handoff",
+      "Claire Dupont"
+    ],
+    "extracted_entities": [
+      "David Kowalski",
+      "Claire Dupont",
+      "SOC2",
+      "Project Gamma"
+    ],
+    "related_record_ids": [
+      "REC-009",
+      "REC-010",
+      "REC-025",
+      "REC-039",
+      "REC-061",
+      "REC-070",
+      "REC-071"
+    ],
+    "importance_score": 0.92,
+    "historical_context": "Closes Project Gamma stabilization and institutional continuity verification."
+  },
+  {
+    "id": "REC-079",
+    "org_id": "org-nexora",
+    "title": "Project Delta Payment Reliability & Reconciliation Annual Report",
+    "content": "Payments & FinOps report verifying 2.4M webhook settlements processed with zero duplicate customer charges after ADR-008 idempotent inbox implementation, 9x payout throughput via escrow sharding (ADR-007), and automated nightly ledger reconciliation.",
+    "source_type": "report",
+    "author": "Liam OConnor",
+    "author_id": "emp-06",
+    "department": "Payments & FinOps",
+    "project": "Project Delta",
+    "project_id": "proj-delta",
+    "created_date": "2026-01-28T16:00:00Z",
+    "updated_date": "2026-01-28T16:00:00Z",
+    "keywords": [
+      "Project Delta",
+      "payment reliability",
+      "zero duplicates",
+      "ledger reconciliation"
+    ],
+    "extracted_entities": [
+      "Liam OConnor",
+      "Hannah Brooks",
+      "Project Delta",
+      "Stripe"
+    ],
+    "related_record_ids": [
+      "REC-012",
+      "REC-013",
+      "REC-028",
+      "REC-062",
+      "REC-063",
+      "REC-072",
+      "REC-073"
+    ],
+    "importance_score": 0.93,
+    "historical_context": "Summary report of all payment module architectural fixes and outcomes."
+  },
+  {
+    "id": "REC-080",
+    "org_id": "org-nexora",
+    "title": "Project Phoenix GA Launch & Organizational Memory Impact Report",
+    "content": "Executive launch report for Project Phoenix detailing organization-wide adoption of Nexora's centralized memory platform. Across 80+ indexed historical records, hybrid RAG + knowledge graph retrieval achieved 94% Recall@5, 162ms p99 vector lookup, 0% ungrounded fabrication rate, and cut new-hire onboarding ramp time by 45% in pilot teams.",
+    "source_type": "report",
+    "author": "Arjun Mehta",
+    "author_id": "emp-08",
+    "department": "Search & AI Systems",
+    "project": "Project Phoenix",
+    "project_id": "proj-phoenix",
+    "created_date": "2026-06-10T17:00:00Z",
+    "updated_date": "2026-06-10T17:00:00Z",
+    "keywords": [
+      "Project Phoenix",
+      "GA report",
+      "94% Recall@5",
+      "onboarding impact",
+      "organizational memory"
+    ],
+    "extracted_entities": [
+      "Arjun Mehta",
+      "Victor Morales",
+      "Elena Vance",
+      "Project Phoenix"
+    ],
+    "related_record_ids": [
+      "REC-014",
+      "REC-015",
+      "REC-030",
+      "REC-043",
+      "REC-065",
+      "REC-074",
+      "REC-075"
+    ],
+    "importance_score": 0.96,
+    "historical_context": "Demonstrates measurable organizational impact of Project Echo / Phoenix."
+  }
+]

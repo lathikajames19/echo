@@ -1,0 +1,13 @@
+id,org_id,name,email,role,department,tenure_years,status,expertise
+emp-01,org-nexora,Elena Vance,elena.vance@nexora.io,VP of Engineering,Platform Engineering,5.4,active,Distributed Systems; MongoDB Migration; Architecture Governance
+emp-02,org-nexora,Marcus Chen,marcus.chen@nexora.io,Principal Database Architect,Backend Infrastructure,4.8,active,MySQL Sharding; MongoDB Atlas; Connection Pooling; Query Optimization
+emp-03,org-nexora,Priya Nair,priya.nair@nexora.io,Staff SRE,Backend Infrastructure,3.9,active,Kubernetes; PgBouncer; Latency Profiling; Incident Response
+emp-04,org-nexora,David Kowalski,david.kowalski@nexora.io,Head of Security Engineering,Security & Identity,4.2,active,OAuth2 PKCE; JWT Rotation; Redis Locks; Audit Compliance
+emp-05,org-nexora,Sofia Alvarez,sofia.alvarez@nexora.io,Senior Backend Engineer,Platform Engineering,2.7,active,Node.js; ETL Pipelines; Schema Design; Canary Rollouts
+emp-06,org-nexora,Liam OConnor,liam.oconnor@nexora.io,Payments Tech Lead,Payments & FinOps,3.5,active,Idempotency Keys; Stripe Webhooks; Double-Entry Ledger
+emp-07,org-nexora,Hannah Brooks,hannah.brooks@nexora.io,Staff Product Engineer,Payments & FinOps,4.1,transitioning,Settlement Reconciliation; Retry Queues; Rate Limiting
+emp-08,org-nexora,Arjun Mehta,arjun.mehta@nexora.io,Lead ML Systems Engineer,Search & AI Systems,3.1,active,HNSW Vector Index; Hybrid RAG; Embedding Pipelines
+emp-09,org-nexora,Claire Dupont,claire.dupont@nexora.io,Senior Identity Engineer,Security & Identity,2.3,departed,Session Store; Refresh Token Rotation; SSO SAML
+emp-10,org-nexora,Noah Takahashi,noah.takahashi@nexora.io,Platform Performance Engineer,Backend Infrastructure,2.9,active,gRPC; Read Replicas; Cache Stampede Mitigation
+emp-11,org-nexora,Rachel Kim,rachel.kim@nexora.io,Engineering Program Manager,Platform Engineering,3.6,active,Release Readiness; Postmortems; Cross-Team Governance
+emp-12,org-nexora,Victor Morales,victor.morales@nexora.io,Search Relevance Engineer,Search & AI Systems,1.8,active,BM25 Ranking; Chunking; Evaluation Harnesses

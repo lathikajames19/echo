@@ -1,0 +1,90 @@
+[
+  {
+    "id": "proj-alpha",
+    "org_id": "org-nexora",
+    "name": "Project Alpha",
+    "code": "ALPHA-CORE",
+    "department": "Platform Engineering",
+    "lead_id": "emp-02",
+    "status": "stabilized",
+    "start_date": "2025-01-12",
+    "summary": "Core telemetry and workspace analytics datastore transformation, migrating multi-tenant event workloads from monolithic MySQL to sharded MongoDB with bounded connection pooling.",
+    "tech_stack": [
+      "TypeScript",
+      "MongoDB Atlas",
+      "MySQL (Legacy)",
+      "Redis",
+      "Kafka"
+    ]
+  },
+  {
+    "id": "proj-beta",
+    "org_id": "org-nexora",
+    "name": "Project Beta",
+    "code": "BETA-API",
+    "department": "Backend Infrastructure",
+    "lead_id": "emp-03",
+    "status": "active",
+    "start_date": "2025-05-04",
+    "summary": "High-throughput partner API gateway and connection pool resilience initiative addressing replica lag and connection exhaustion spikes.",
+    "tech_stack": [
+      "Go",
+      "PostgreSQL",
+      "PgBouncer",
+      "Envoy",
+      "Prometheus"
+    ]
+  },
+  {
+    "id": "proj-gamma",
+    "org_id": "org-nexora",
+    "name": "Project Gamma",
+    "code": "GAMMA-AUTH",
+    "department": "Security & Identity",
+    "lead_id": "emp-04",
+    "status": "stabilized",
+    "start_date": "2025-07-19",
+    "summary": "Zero-trust OAuth2 PKCE authentication overhaul resolving concurrent mobile refresh-token race conditions and SSO session drift.",
+    "tech_stack": [
+      "OIDC",
+      "Redis Lua Locks",
+      "JWT RS256",
+      "Node.js"
+    ]
+  },
+  {
+    "id": "proj-delta",
+    "org_id": "org-nexora",
+    "name": "Project Delta",
+    "code": "DELTA-PAY",
+    "department": "Payments & FinOps",
+    "lead_id": "emp-06",
+    "status": "active",
+    "start_date": "2025-10-08",
+    "summary": "Automated billing settlement engine and idempotent webhook ingestion pipeline eliminating duplicate ledger charges during retry storms.",
+    "tech_stack": [
+      "TypeScript",
+      "PostgreSQL",
+      "BullMQ",
+      "Stripe API"
+    ]
+  },
+  {
+    "id": "proj-phoenix",
+    "org_id": "org-nexora",
+    "name": "Project Phoenix",
+    "code": "PHOENIX-AI",
+    "department": "Search & AI Systems",
+    "lead_id": "emp-08",
+    "status": "active",
+    "start_date": "2026-02-01",
+    "summary": "Enterprise semantic knowledge retrieval and hybrid HNSW + BM25 search engine serving sub-180ms contextual answers.",
+    "tech_stack": [
+      "Vector Embeddings",
+      "HNSW",
+      "BM25",
+      "TypeScript",
+      "Gemini RAG"
+    ]
+  }
+]

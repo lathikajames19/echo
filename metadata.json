@@ -1,0 +1,6 @@
+{
+  "name": "Project Echo",
+  "description": "AI-Powered Organizational Memory & Intelligence Platform that retrieves, connects, understands, and reuses scattered institutional knowledge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
